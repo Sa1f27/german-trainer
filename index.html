@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e8ebef">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d6dae0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>German Pattern Trainer</title>
 <style>
 :root{color-scheme:light;
---bg:#e8ebef;--bg2:#e1e5ea;--card:#f3f4f6;--solid:#f7f8f9;--text:#1e2733;--muted:#56606e;--line:#d3d8df;--line2:#c2c9d2;
---accent:#2b55c4;--accentbg:rgba(43,85,196,.09);--accent2:#2b55c4;--grad:linear-gradient(var(--accent),var(--accent));
---ok:#17733a;--bad:#c42b2b;--okbg:rgba(23,115,58,.08);--badbg:rgba(196,43,43,.07);
---shadow:0 1px 2px rgba(20,28,40,.05);--shadow-lg:0 1px 2px rgba(20,28,40,.05),0 12px 28px -14px rgba(20,28,40,.18);
+--bg:#d6dae0;--bg2:#cdd2d9;--card:#e1e4e9;--solid:#e9ebee;--text:#1a212b;--muted:#47505d;--line:#bfc5ce;--line2:#adb4be;
+--accent:#2448a8;--accentbg:rgba(36,72,168,.10);--accent2:#2448a8;--grad:linear-gradient(var(--accent),var(--accent));
+--ok:#11632f;--bad:#ad2424;--okbg:rgba(23,115,58,.08);--badbg:rgba(196,43,43,.07);
+--shadow:0 1px 2px rgba(20,28,40,.05);--shadow-lg:0 1px 2px rgba(20,28,40,.06),0 14px 32px -18px rgba(20,28,40,.30);
 --S:#dde5f6;--Sb:#4a67d6;--V:#f5dede;--Vb:#c24141;--V2:#f5e7d6;--V2b:#b8691a;--O:#dcecdf;--Ob:#2c7a47;--T:#e6e0f3;--Tb:#6e52c2;--M:#d9ebee;--Mb:#1b7c87;--P:#ece3d8;--Pb:#81572f;--Q:#f2dfe8;--Qb:#a83a6f;--C:#f1e9c8;--Cb:#86690a}
 
 
@@ -163,7 +163,8 @@ tr.hlrow td,tr.hlrow th{background:var(--S)}
 .legend .chip{font-size:11.5px;font-weight:550}
 .diag{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .slot{border:1px solid var(--line2);border-radius:8px;padding:7px 9px;min-width:96px;background:var(--bg2)}
-.slot .h{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px;font-weight:600}
+.dw{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 2px 2px 0;vertical-align:top}.dw small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.slot .h{font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600}
 .slot.verb{border:1.5px solid var(--Vb);background:color-mix(in srgb,var(--V) 45%,var(--bg2))}.slot.end{border:1.5px solid var(--V2b);background:color-mix(in srgb,var(--V2) 45%,var(--bg2))}
 .clause{margin:8px 0}.clause .lbl{font-size:12px;color:var(--muted);font-weight:600}
 select{padding:7px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--solid);color:var(--text);font-size:14px;font-family:inherit}
@@ -221,6 +222,97 @@ mark{background:var(--C);color:inherit}
 /* phone: wide tables scroll inside the card */
 .card table{display:block;max-width:100%;overflow-x:auto}
 @media(max-width:600px){main{padding:16px 12px 60px}.card{padding:16px}.hero{padding:18px}.prompt{font-size:19px!important}.opts{grid-template-columns:1fr 1fr}.opt{font-size:15.5px;padding:11px}.fixline{font-size:20px}.tile{font-size:16px}}
+
+/* ---- surfaces: one rounded card per screen, soft depth, no boxes inside boxes ---- */
+main{max-width:1040px}.card>p,main>p{max-width:75ch}
+.home{max-width:none}
+.gt{color:inherit}
+.card,.start{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:18px;padding:24px 26px;margin:0 0 22px;box-shadow:var(--shadow-lg)}
+.start{background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+.qhead{margin-bottom:16px;padding-bottom:0;border:0}
+.qtitle{font-size:13px;font-weight:650;letter-spacing:.02em;color:var(--accent);display:inline-flex;align-items:center;gap:8px;background:var(--accentbg);padding:4px 11px;border-radius:999px}
+.visual{background:color-mix(in srgb,var(--bg) 55%,var(--card));border:0;border-radius:14px;padding:10px;margin:4px 0 18px}
+.opt{border:1px solid var(--line);background:var(--solid);border-radius:12px;box-shadow:0 1px 0 rgba(20,28,40,.05);transition:border-color .15s,background .15s,transform .12s,box-shadow .15s}
+.opt:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px -10px rgba(20,28,40,.35)}
+.opt:active:not(:disabled){transform:scale(.985)}
+.fb{border:1px solid;border-radius:16px;padding:18px 20px;margin-top:20px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 8%,var(--card));border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 7%,var(--card));border-color:color-mix(in srgb,var(--bad) 26%,transparent)}
+.explain{background:none;border:0;border-radius:0;padding:0;margin-top:10px}
+.tn{background:none;border:0;border-left:2px solid var(--line2);border-radius:0;padding:4px 0 4px 12px}
+.list{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.li{padding:14px 18px;transition:background .12s}.li:last-child{border-bottom:0}.li:hover{background:var(--accentbg)}.li:hover b{color:var(--accent)}
+table{border:0;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--solid) 55%,transparent)}
+th,td{border-right:0}th{background:none;border-bottom:1px solid var(--line2)}
+tr.hlrow td,tr.hlrow th{background:var(--accentbg)}
+main h2{margin:36px 0 12px}main h3{margin:22px 0 8px}
+.sel,select{border-radius:10px}.sel{padding:6px 10px;font-size:14px;margin-left:6px}
+.btn{border-radius:11px;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--accent) 70%,transparent);transition:filter .12s,transform .12s,box-shadow .15s}
+.btn:active{transform:scale(.97)}.btn.ghost{box-shadow:none}
+.subtabs{border-radius:12px;padding:4px}.subtabs button{border-radius:9px}
+.ctl label{margin-left:4px}
+.toc{display:block;columns:2;column-gap:32px;margin:14px 0 8px;padding-left:22px;font-size:14.5px}
+.toc li{margin:3px 0;break-inside:avoid}.toc a{border:0;background:none;padding:0;border-radius:0;font-weight:500;color:var(--accent)}
+@media(max-width:600px){.toc{columns:1}.card,.start{padding:16px 14px;border-radius:16px;margin-bottom:16px}.fb{padding:14px;border-radius:14px}.visual{padding:6px;border-radius:12px}}
+.ctl .lbl{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600}
+
+/* ---- shared: scene drawings, nav icons ---- */
+.sc-narrow{display:none}
+nav svg.ic{display:none}nav .mob{display:none}
+/* ---- phone ---- */
+@media(max-width:600px){
+ body{font-size:15px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ header{padding-top:env(safe-area-inset-top);backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ .bar{padding:10px 14px}.brand{font-size:15px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);overflow:visible;flex-basis:auto}
+ nav .dd{display:none}nav .mob{display:flex}
+ nav button{flex:1;flex-direction:column;gap:3px;padding:6px 0;border-radius:8px;font-size:11.5px;font-weight:500;position:relative;background:none!important;box-shadow:none!important}
+ nav button.on{color:var(--accent);font-weight:600}
+ nav svg.ic{display:block;width:22px;height:22px}
+ nav .badge{position:absolute;top:2px;left:calc(50% + 6px);font-size:10px;line-height:15px;padding:0 5px}
+ main{padding:14px 12px 24px}
+ h1{font-size:22px}main h2{font-size:16.5px;margin:28px 0 10px}main h3{font-size:15px}
+ .start h1{font-size:23px}
+ .qhead{margin-bottom:14px;padding-bottom:10px}.qtitle{font-size:15px}
+ .prompt{font-size:19px!important;line-height:1.35}
+ .en{margin-bottom:14px;font-size:14.5px}
+ .opts{grid-template-columns:1fr;gap:8px}
+ .opt{font-size:15.5px;padding:11px 12px;min-height:46px}
+ .fb{padding-left:12px}.fb .full{font-size:17px}.explain{font-size:14px}
+ .fb .row{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));margin-top:14px}
+ .fb #next,#check{flex:1;justify-content:center;padding:12px;font-size:15.5px}
+ .fb #next{width:100%;box-shadow:0 6px 16px -8px rgba(20,28,40,.45)}
+ .fixline{font-size:19px;line-height:2.1}.fixw{padding:3px 8px}
+ .tile{font-size:15px;padding:6px 10px;margin:3px}.tile small{font-size:8.5px}
+ .zone{min-height:58px;padding:6px}
+ .big{font-size:21px}.big .chip{font-size:20px;padding:2px 9px}.big2{font-size:15px}
+ .chip{font-size:14px}
+ .chipbtn{font-size:12.5px;padding:5px 9px}
+ .ctl{gap:5px}.ctl .lbl{width:100%;margin:4px 0 0}
+ .subtabs{display:flex;width:100%}.subtabs button{flex:1}
+ .sel{max-width:100%;margin-left:0;width:100%}
+ .ctl .subtabs{margin:6px 0 0!important}
+ .card>.row[style*="center"]{gap:8px}.card>.row[style*="center"] .btn{flex:1;justify-content:center;padding:12px}
+ table{font-size:13px}th,td{padding:5px 8px}
+ .slot{min-width:0;flex:1 1 40%}
+ .fcard{min-height:190px;padding:22px}.fcard .front{font-size:26px}.fcard .back{font-size:19px}
+ .sc-wide{display:none}.sc-narrow{display:block}
+ .li{padding:12px 2px}.li b{font-size:14.5px}.li span{font-size:13px}
+ .toc{font-size:14px}
+}
+.ex2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.ex2 .ex-vis>*:first-child,.ex2 .ex-txt>*:first-child{margin-top:0}.ex2 .ex-vis table{margin:0}
+.fb .res{margin-bottom:8px}.fb .explain{margin-top:16px}.fb .explain ol{margin:0;padding-left:20px}.fb .explain li{margin:0 0 8px}
+@media(max-width:900px){.ex2{grid-template-columns:1fr;gap:18px}}
+.w{border-bottom:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);cursor:pointer}.w.gram{border-bottom-style:dotted;border-bottom-color:var(--accent)}.w.on{background:var(--accentbg);border-radius:3px}
+#tip{position:fixed;z-index:60;max-width:min(300px,calc(100vw - 16px));padding:8px 11px;border-radius:8px;background:var(--solid);color:var(--text);border:1px solid var(--line2);box-shadow:var(--shadow-lg);font-size:13px;line-height:1.45;font-weight:400;pointer-events:none}
+#tip b{display:block;color:var(--accent);font-size:13.5px;margin-bottom:1px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:14px 0 6px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field>span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.field select{width:100%}
+@media(max-width:600px){.fields{grid-template-columns:1fr;gap:6px;margin:10px 0 4px}.field{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px}.field select{min-height:40px;font-size:14px}}
+:focus{outline:none}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -264,8 +356,10 @@ function subjFor(){
  return {...b,nom:n.nom,en:n.en,kk:n.nom,label:`${n.nom} = ${b.label}`};
 }
 const ROWNAMES=['ich','du','er / sie / es','wir','ihr','sie / Sie'];
-const CASEN={nom:'nominative',acc:'accusative',dat:'dative'};
-const GN={m:'masculine',f:'feminine',n:'neuter',pl:'plural'};
+const CASEN={nom:'nominative (subject)',acc:'accusative (direct object)',dat:'dative (to whom, or after mit/zu/bei)'};
+// Table row headers: plain role first, grammar name below
+const CASEH={nom:'subject<br><span class="small muted">nominative</span>',acc:'object<br><span class="small muted">accusative</span>',dat:'to whom, mit…<br><span class="small muted">dative</span>'};
+const GN={m:'a der word (masculine)',f:'a die word (feminine)',n:'a das word (neuter)',pl:'plural'};
 const DEF={nom:{m:'der',f:'die',n:'das',pl:'die'},acc:{m:'den',f:'die',n:'das',pl:'die'},dat:{m:'dem',f:'der',n:'dem',pl:'den'}};
 const END={nom:{m:'',f:'e',n:'',pl:'e'},acc:{m:'en',f:'e',n:'',pl:'e'},dat:{m:'em',f:'er',n:'em',pl:'en'}};
 const possForm=(stem,e)=>(stem==='euer'&&e)?'eur'+e:(stem==='Euer'&&e?'Eur'+e:stem+e);
@@ -328,17 +422,24 @@ const VERBS=[
  {inf:'dürfen',f:['darf','darfst','darf','dürfen','dürft','dürfen'],ty:'mod',comp:'hier parken',en:'may park here',en3:'may park here'}
 ];
 const VB=inf=>VERBS.find(v=>v.inf===inf);
-const TYNOTE={
- reg:'<b>Regular verb.</b> Stem + ending: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. Note: er-form and ihr-form are the same (-t), and wir = sie/Sie = the infinitive.',
- td:'<b>Stem ends in -t or -d.</b> An extra <b>-e-</b> is added before -st and -t so you can pronounce it: du arbeit<b>e</b>st, er arbeit<b>e</b>t.',
- sz:'<b>Stem ends in -s, -ß or -z.</b> The du-form adds only -t (not -st): du tanzt, du heißt. So du and er/sie/es look the same.',
- ei:'<b>Stem change e → i</b>, <b>only for du and er/sie/es</b>. Everyone else keeps the normal stem: wir sprechen, ihr sprecht. If the stem ends in -s or -ß, du adds only -t: du isst, du vergisst.',
- eie:'<b>Stem change e → ie</b>, <b>only for du and er/sie/es</b>: du siehst, er sieht. Others are normal: wir sehen, ihr seht. Stem ending in -s: du liest (not liesst).',
- au:'<b>Stem change au → äu</b>, <b>only for du and er/sie/es</b>: du läufst, er läuft. Others are normal: ihr lauft.',
- aa:'<b>Stem change a → ä</b>, <b>only for du and er/sie/es</b>: du fährst, er fährt. Others are normal: ihr fahrt.',
- mod:'<b>Modal verb (or mögen/möchten).</b> ich and er/sie/es are the <b>same</b> and have <b>no ending</b>: ich kann, er kann. The vowel often changes in the singular (können → kann). With a second verb, that verb goes to the END: Ich kann gut <b>kochen</b>.',
- irr:'<b>Irregular.</b> One of the most used verbs: learn the six forms by heart.'
-};
+// Plain explanation of one verb form for one person (used by every verb explanation)
+const PSHORT={ich:'ich (I)',du:'du (you)',er:'er (he)',sie:'sie (she)',es:'es (it)',wir:'wir (we)',ihr:'ihr (you all)',siePl:'sie (they)',Sie:'Sie (you, formal)'};
+const CHG={ei:['e','i'],eie:['e','ie'],au:['au','äu'],aa:['a','ä']};
+const REGEND=['-e','-st','-t','-en','-t','-en'];
+function verbNote(v,k){
+ const vi=PER(k).vi,sg=vi===1||vi===2,stem=v.inf.replace(/e?n$/,'');
+ const sOnly=vi===1&&/[sßz]$/.test(stem)?' The stem ends in -s, -ß or -z, so du adds only -t, not -st.':'';
+ if(CHG[v.ty]){const [x,y]=CHG[v.ty];return sg?`Stem change ${x} → ${y}: this happens only with du and er/sie/es.${sOnly}`:`No stem change: ${x} → ${y} happens only with du and er/sie/es (${v.f[1]}, ${v.f[2]}).`;}
+ if(v.ty==='mod')return vi===0||vi===2?'Modal verb: ich and er/sie/es use the same form, with no -t.':vi===1?'Modal verb: du adds -st to the singular form.':'Modal verb: the plural uses the normal stem.';
+ if(v.ty==='irr')return 'Irregular verb: learn its six forms by heart.';
+ if(sOnly)return sOnly.trim();
+ if(v.ty==='td'&&[1,2,4].includes(vi))return 'The stem ends in -t or -d, so an extra -e- is added to make it pronounceable.';
+ return `Regular ending ${REGEND[vi]}.`;
+}
+function verbWhy(v,k){
+ const vi=PER(k).vi,same=(vi===3||vi===5)&&v.f[vi]===v.inf?' (same as the infinitive)':'';
+ return `${PSHORT[k]||PER(k).nom} → <b>${v.f[vi]}</b>${same}. ${verbNote(v,k)}`;
+}
 const enSubj=p=>p.en;
 const enVerb=(v,p)=>p.k==='ich'&&v.enI?v.enI:(p.vi===2?v.en3:v.en);
 const beEn=p=>p.k==='ich'?'am':(p.vi===2?'is':'are');
@@ -378,13 +479,13 @@ function articleTable(kind,owner,hc,hg){
  const cols=['m','f','n','pl'];
  const cell=(cs,g)=>{
   if(kind==='def')return DEF[cs][g];
-  if(kind==='ein')return g==='pl'?'— (no article)':'ein'+END[cs][g];
+  if(kind==='ein')return g==='pl'?'(no article)':'ein'+END[cs][g];
   if(kind==='kein')return 'kein'+END[cs][g];
   return possForm(owner.poss,END[cs][g]);
  };
- let h='<table><tr><th></th><th>masc.</th><th>fem.</th><th>neut.</th><th>plural</th></tr>';
+ let h='<table><tr><th></th><th>der words<br><span class="small muted">masculine</span></th><th>die words<br><span class="small muted">feminine</span></th><th>das words<br><span class="small muted">neuter</span></th><th>plural</th></tr>';
  for(const cs of ['nom','acc','dat']){
-  h+=`<tr><th>${CASEN[cs]}</th>`+cols.map(g=>`<td class="${cs===hc&&g===hg?'hl':''}">${cell(cs,g)}</td>`).join('')+'</tr>';
+  h+=`<tr><th>${CASEH[cs]}</th>`+cols.map(g=>`<td class="${cs===hc&&g===hg?'hl':''}">${cell(cs,g)}</td>`).join('')+'</tr>';
  }
  return h+'</table>';
 }
@@ -394,7 +495,7 @@ function verbTable(v,hi){
  return h+'</table>';
 }
 function pronTable(hk,hc){
- let h='<table><tr><th>person</th><th>nominative<br><span class="small muted">subject</span></th><th>accusative<br><span class="small muted">wen? / für</span></th><th>dative<br><span class="small muted">wem? / mit</span></th><th>possessive<br><span class="small muted">owner</span></th><th>English</th></tr>';
+ let h='<table><tr><th>person</th><th>subject<br><span class="small muted">nominative</span></th><th>object<br><span class="small muted">accusative</span></th><th>to whom, mit…<br><span class="small muted">dative</span></th><th>owner (my, your…)<br><span class="small muted">possessive</span></th><th>English</th></tr>';
  for(const p of P){
   const c=x=>`<td class="${p.k===hk&&hc===x?'hl':''}">${p[x]}</td>`;
   h+=`<tr class="${p.k===hk?'hlrow':''}"><th>${p.label}</th>${c('nom')}${c('acc')}${c('dat')}${c('poss')}<td>${p.en} / ${p.enObj} / ${p.enPoss}</td></tr>`;
@@ -419,7 +520,7 @@ function genVerb(){
  const full=`${cap(p.nom)} ${ans} ${v.comp}.`;
  return {key:'v|'+v.inf+'|'+(p.kk||p.k),frame:`${cap(p.nom)} ___ ${v.comp}.`,prompt:`${cap(p.nom)} <u>&nbsp;___&nbsp;</u> ${esc(v.comp)}. <span class="pill">${v.inf}</span>`,
   en:`${cap(enSubj(p))} ${enVerb(v,p)}. &nbsp;<span class="small">· person: ${p.label}</span>`,options:opts,answer:ans,full,
-  explain:`<ol><li>Who? <b>${p.label}</b> → use the <b>${ROWNAMES[p.vi]}</b> row.</li><li>${TYNOTE[v.ty]}</li></ol>${verbTable(v,p.vi)}`,
+  explain:`<ol><li>Who? <b>${p.label}</b> → use the <b>${ROWNAMES[p.vi]}</b> row.</li><li>${verbWhy(v,p.k)}</li></ol>${verbTable(v,p.vi)}`,
   optInfo:Object.fromEntries(opts.map(o=>{const rows=ROWNAMES.filter((r,j)=>v.f[j]===o);return [o,rows.length?`${v.inf}, form for ${rows.join(' and ')}`:`not a form of ${v.inf}`];}))};
 }
 
@@ -463,9 +564,9 @@ function genCase(){
  let steps=`<li><b>Noun:</b> ${plural?`plural (${n.pl}) → use the <b>plural</b> column.`:`<b>${DEF.nom[n.g]} ${n.de}</b> → ${GN[n.g]}.`}${n.note?' '+n.note:''}</li>`;
  steps+=`<li><b>Role:</b> ${t.why}</li>`;
  if(det==='poss')steps+=`<li><b>Owner:</b> ${owner.enPoss} → stem <b>${owner.poss}</b>. The owner decides the stem; the noun decides the ending (like ein/kein).</li>`;
- steps+=`<li><b>Result:</b> ${CASEN[t.cs]} + ${GN[g]} → <b>${form}</b>.</li>`;
+ steps+=`<li><b>Result:</b> ${GN[g]} as the ${CASEN[t.cs]} → <b>${form}</b>.</li>`;
  if(plural&&t.cs==='dat'&&n.plDat!==n.pl)steps+=`<li>Dative plural: the noun also gets <b>-n</b>: ${n.pl} → <b>${n.plDat}</b>.</li>`;
- if(t.cs==='acc'&&g!=='m')steps+=`<li>Tip: in the accusative only <b>masculine</b> changes (der→den, ein→einen). ${GN[g]} stays the same as the nominative.</li>`;
+ if(t.cs==='acc'&&g!=='m')steps+=`<li>Tip: as an object (accusative), only <b>der words</b> change (der → den, ein → einen). This is ${GN[g]}, so it looks the same as the subject form.</li>`;
  return {key:'c|'+full,frame:sub(t.de,'___ '+nounDe),prompt,en:cap(subEn(t.en))+` &nbsp;<span class="small">· ${kindName}</span>`,options,answer:form,full,
   explain:`<ol>${steps}</ol>${articleTable(det==='poss'?'poss':det,owner,t.cs,g)}`};
 }
@@ -543,7 +644,7 @@ function genPersp(){
  return {key:'s|'+ans,prompt:`<span class="small muted">Original (${base.label}):</span> ${esc(baseS)}<br><span class="small muted">Now say it about:</span> <b>${tgt.label}</b>`,
   en:`Original: ${enS(base)} → New: ${enS(tgt)}`,options:[ans,...chosen.slice(0,3)],answer:ans,full:ans,
   explain:`<ol>
-  <li><b>Verb</b> follows the new subject: ${base.nom} ${v.f[base.vi]} → <b>${tgt.nom} ${v.f[tgt.vi]}</b>. ${TYNOTE[v.ty].split('.')[0]}.</li>
+  <li><b>Verb</b> follows the new subject: ${base.nom} ${v.f[base.vi]} → <b>${tgt.nom} ${v.f[tgt.vi]}</b>. ${verbNote(v,tgt.k)}</li>
   <li><b>Owner word</b> follows the new owner: ${base.enPoss} → ${tgt.enPoss} = <b>${tgt.poss}-</b>.${tgt.poss.toLowerCase()==='ihr'?' (ihr- = her <i>and</i> their; Ihr- with capital I = your, formal.)':''}${tgt.k==='er'||tgt.k==='es'?' (sein- = his/its.)':''}</li>
   <li><b>Ending stays the same</b> (-${e||'∅ no ending'}): it depends on the <b>thing</b> (${plural?'plural':DEF.nom[n.g]+' '+n.de}) and its <b>role</b> (${role}). The thing did not change, so the ending does not change: ${possForm(base.poss,e)} → <b>${possForm(tgt.poss,e)}</b>.</li></ol>
   <div class="two"><div>${verbTable(v,tgt.vi)}</div><div>${articleTable('poss',tgt,t.cs,g)}</div></div>`};
@@ -579,12 +680,12 @@ const WORDS=[
  {q:'Wie geht es ___ ?',en:'How are you? (informal)',o:['dir','dich','du','dein'],a:'dir',why:'Wie geht es + <b>dative</b>: dir (informal), Ihnen (formal), ihm, ihr.'},
  {q:'Ich liebe ___ .',en:'I love you.',o:['dich','dir','du','dein'],a:'dich',why:'lieben + direct object → <b>accusative</b>: dich.'},
  {q:'Kannst du ___ helfen?',en:'Can you help me?',o:['mir','mich','ich','mein'],a:'mir',why:'helfen always takes the <b>dative</b>: mir (not mich).'},
- {q:'Sie kommen aus Indien. — Who is "Sie / sie" here?',en:'Look at the verb ending -en.',o:['they or you (formal), only context tells','she','her','it'],a:'they or you (formal), only context tells',why:'Verb with <b>-en</b> (kommen) → sie = <b>they</b> or Sie = <b>you (formal)</b>. At the start of a sentence you cannot see the capital S. "she" would be <i>sie kommt</i> (-t).'},
- {q:'Sie kommt aus Indien. — Who is "Sie" here?',en:'Look at the verb ending -t.',o:['she','they','you (formal)','we'],a:'she',why:'Verb with <b>-t</b> (kommt) → <b>she</b>. they / you (formal) would be <i>kommen</i>.'},
- {q:'Kommt ihr morgen? — What is "ihr" here?',en:'ihr is followed by a verb.',o:['you (all)','her','their','his'],a:'you (all)',why:'<b>ihr</b> as the subject (with verb -t: ihr kommt) = <b>you all</b>.'},
- {q:'Ich helfe ihr. — What is "ihr" here?',en:'ihr comes after helfen (dative).',o:['her','you (all)','their','them'],a:'her',why:'<b>ihr</b> after a dative verb/preposition = <b>(to) her</b>: the dative of sie (she).'},
- {q:'Das ist ihr Auto. — What is "ihr" here?',en:'ihr comes before a noun.',o:['her or their (context)','you (all)','your (formal)','his'],a:'her or their (context)',why:'<b>ihr</b> + noun = possessive: <b>her</b> or <b>their</b>. With capital <b>Ihr</b> Auto = your (formal).'},
- {q:'Das ist sein Hund. — What is "sein" here?',en:'sein comes before a noun.',o:['his','to be','her','their'],a:'his',why:'<b>sein</b> + noun = his (or its). sein alone as a verb = to be (ich bin, er ist).'},
+ {q:'Sie kommen aus Indien. Who is "Sie / sie" here?',en:'Look at the verb ending -en.',o:['they or you (formal), only context tells','she','her','it'],a:'they or you (formal), only context tells',why:'Verb with <b>-en</b> (kommen) → sie = <b>they</b> or Sie = <b>you (formal)</b>. At the start of a sentence you cannot see the capital S. "she" would be <i>sie kommt</i> (-t).'},
+ {q:'Sie kommt aus Indien. Who is "Sie" here?',en:'Look at the verb ending -t.',o:['she','they','you (formal)','we'],a:'she',why:'Verb with <b>-t</b> (kommt) → <b>she</b>. they / you (formal) would be <i>kommen</i>.'},
+ {q:'Kommt ihr morgen? What is "ihr" here?',en:'ihr is followed by a verb.',o:['you (all)','her','their','his'],a:'you (all)',why:'<b>ihr</b> as the subject (with verb -t: ihr kommt) = <b>you all</b>.'},
+ {q:'Ich helfe ihr. What is "ihr" here?',en:'ihr comes after helfen (dative).',o:['her','you (all)','their','them'],a:'her',why:'<b>ihr</b> after a dative verb/preposition = <b>(to) her</b>: the dative of sie (she).'},
+ {q:'Das ist ihr Auto. What is "ihr" here?',en:'ihr comes before a noun.',o:['her or their (context)','you (all)','your (formal)','his'],a:'her or their (context)',why:'<b>ihr</b> + noun = possessive: <b>her</b> or <b>their</b>. With capital <b>Ihr</b> Auto = your (formal).'},
+ {q:'Das ist sein Hund. What is "sein" here?',en:'sein comes before a noun.',o:['his','to be','her','their'],a:'his',why:'<b>sein</b> + noun = his (or its). sein alone as a verb = to be (ich bin, er ist).'},
  {q:'Ich ___ morgen mit dem Zug nach Berlin.',en:"I'm going to Berlin by train tomorrow.",o:['fahre','gehe','laufe','komme'],a:'fahre',why:'<b>fahren</b> = to go by vehicle (car, train, bus, bike). <b>gehen</b> = to go on foot.'},
  {q:'Ich ___ Informatik an der RPTU.',en:'I study computer science at RPTU.',o:['studiere','lerne','arbeite','mache'],a:'studiere',why:'<b>studieren</b> = to study a subject at university. <b>lernen</b> = to learn / study for a test (Ich lerne Deutsch / für die Prüfung).'},
  {q:'___ gibt hier einen Supermarkt.',en:"There's a supermarket here.",o:['Es','Er','Das','Sie'],a:'Es',why:'<b>es gibt</b> + accusative = there is / there are (einen Supermarkt: masculine accusative).'},
@@ -598,7 +699,7 @@ const WORDS=[
 ];
 function genWord(){
  const w=pick(WORDS);
- const fr=(w.q.includes('___')&&!w.q.includes('—'))?w.q.replace(/ ([.?!])/g,'$1'):null;
+ const fr=w.q.includes('___')?w.q.replace(/ ([.?!])/g,'$1'):null;
  return {key:'w|'+w.q,frame:fr,prompt:esc(w.q).replace('___','<u>&nbsp;___&nbsp;</u>'),en:w.en,options:w.o.slice(),answer:w.a,full:w.q.includes('___')?w.q.replace(/\s?___\s?/,m=>m.replace('___',w.a)).replace(' .','.'):w.a,explain:w.why};
 }
 
@@ -630,11 +731,11 @@ const LIKE=[
  {q:'Es geht mir ___ gut.',en:"I'm fairly well. (not great, not bad)",o:['ganz','gar','zu','viel'],a:'ganz',why:'<b>ganz gut</b> = fairly good / OK. It is weaker than <b>sehr gut</b>.'},
  {q:'Das ist ___ nicht schlecht.',en:"That's not bad at all.",o:['gar','sehr','zu','viel'],a:'gar',why:'<b>gar nicht</b> = not at all.'},
  {q:'Der Kurs ist nicht ___ interessant.',en:"The course isn't particularly interesting.",o:['besonders','gar','viel','sehr viel'],a:'besonders',why:'<b>nicht besonders</b> = not particularly. A polite way to say something is weak.'},
- {q:'Ich komme aus Indien. — ___? Ich auch.',en:'Really? Me too.',o:['Wirklich','Sehr','Ganz','Ziemlich'],a:'Wirklich',why:'<b>Wirklich?</b> = Really? (surprise). Casual: <b>Echt?</b>'}
+ {q:'A: Ich komme aus Indien. B: ___? Ich auch.',nf:1,en:'Really? Me too.',o:['Wirklich','Sehr','Ganz','Ziemlich'],a:'Wirklich',why:'<b>Wirklich?</b> = Really? (surprise). Casual: <b>Echt?</b>'}
 ];
 function genLike(){
  const w=pick(LIKE);
- const fr=(w.q.includes('___')&&!w.q.includes('—'))?w.q:null;
+ const fr=(w.q.includes('___')&&!w.nf)?w.q:null;
  return {key:'lk|'+w.q,frame:fr,prompt:esc(w.q).replace('___','<u>&nbsp;___&nbsp;</u>'),en:w.en,options:w.o.slice(),answer:w.a,full:w.q.includes('___')?w.q.replace('___',w.a):w.a,explain:w.why};
 }
 
@@ -734,29 +835,31 @@ function sentenceText(toks,end){
  return cap(s)+end;
 }
 const chip=(tk,first)=>`<span class="chip r-${tk.r}" title="${ROLES[tk.r]}">${esc(first?cap(tk.t):tk.t)}</span>`;
-const ROLES={S:'Subject (who does it)',V:'Verb (conjugated)',V2:'Verb part at the end',O:'Object',T:'Time',M:'How / not / adverb',P:'Place / direction',Q:'Question word',C:'Linking word'};
+// Short grammar name shown under each word in sentence diagrams
+const ROLE_SHORT={S:'subject',V:'verb',V2:'verb, 2nd part',O:'object',T:'time',M:'adverb',P:'place',Q:'question word',C:'conjunction'};
+const ROLES={S:'Subject (who does it)',V:'Verb (conjugated)',V2:'Verb part at the end',O:'Object',T:'Time',M:'How / not / adverb',P:'Place / direction',Q:'Question word',C:'Conjunction (linking word)'};
 function diagram(toks){
  const clauses=[];let cur=[];
  toks.forEach(tk=>{if(tk.r==='C'&&cur.length){clauses.push(cur);cur=[];}cur.push(tk);});
  clauses.push(cur);
  let first=true;
- const slot=(h,arr,cls='')=>{const html=arr.length?arr.map(t=>{const c=chip(t,first);first=false;return c;}).join(''):'<span class="muted">—</span>';return `<div class="slot ${cls}"><div class="h">${h}</div>${html}</div>`;};
+ const slot=(h,arr,cls='')=>{if(!arr.length)return '';const html=arr.map(t=>{const c=chip(t,first);first=false;return `<span class="dw">${c}<small>${ROLE_SHORT[t.r]||''}</small></span>`;}).join('');return `<div class="slot ${cls}"><div class="h">${h}</div>${html}</div>`;};
  return clauses.map((c,ci)=>{
   let conj=null,kind='main';
   if(c[0].r==='C'){conj=c[0];kind=c[0].k==='sub'?'sub':'co';c=c.slice(1);}
   let html='';
   if(kind==='sub'){
    let i=c.length;while(i>0&&(c[i-1].r==='V'||c[i-1].r==='V2'))i--;
-   html=slot('Linking word',[conj])+slot('Middle',c.slice(0,i))+slot('Verb(s) at the END',c.slice(i),'end');
+   html=slot('Conjunction',[conj])+slot('Middle',c.slice(0,i))+slot('Verb at the end',c.slice(i),'end');
    return `<div class="clause"><div class="lbl">Sub-clause (${conj.t}): conjugated verb goes to the end</div><div class="diag">${html}</div></div>`;
   }
   const vi=c.findIndex(t=>t.r==='V');
   let j=c.length;while(j>vi+1&&c[j-1].r==='V2')j--;
-  if(conj)html+=slot('Position 0',[conj]);
-  html+=slot('Position 1',c.slice(0,vi));
-  html+=slot(vi===0?'Verb (position 1)':'Verb (position 2)',[c[vi]],'verb');
-  html+=slot('Middle',c.slice(vi+1,j));
-  html+=slot('End',c.slice(j),'end');
+  if(conj)html+=slot('Conjunction (not counted)',[conj]);
+  html+=slot('1st element',c.slice(0,vi));
+  html+=slot(vi===0?'Verb first (yes/no question)':'Verb: always 2nd',[c[vi]],'verb');
+  html+=slot('Middle: everything else',c.slice(vi+1,j));
+  html+=slot('End: 2nd verb part',c.slice(j),'end');
   return `<div class="clause"><div class="lbl">${ci===0?'Main clause':'Main clause after "'+conj.t+'"'}</div><div class="diag">${html}</div></div>`;
  }).join('');
 }
@@ -827,7 +930,7 @@ function genSmall(){
 
 /* ============ TENSES ============ */
 const TENSE=[
- {q:'Wir reisen von Paris nach Wien. — Which tense is this?',en:'Look at the verb: one verb, in position 2.',o:['Present (Präsens)','Past (Perfekt)','Past (Präteritum)','Future (werden)'],a:'Present (Präsens)',why:'Only one verb (reisen) and no haben/sein + participle → <b>present</b>. It can mean "we travel", "we are travelling" or "we are going to travel"; the context decides.'},
+ {q:'Wir reisen von Paris nach Wien. Which tense is this?',en:'Look at the verb: one verb, in position 2.',o:['Present (Präsens)','Past (Perfekt)','Past (Präteritum)','Future (werden)'],a:'Present (Präsens)',why:'Only one verb (reisen) and no haben/sein + participle → <b>present</b>. It can mean "we travel", "we are travelling" or "we are going to travel"; the context decides.'},
  {q:'Ich lerne gerade Deutsch.',en:'What does it mean?',o:['I am learning German (right now).','I learn German every day.','I learned German.','I will learn German.'],a:'I am learning German (right now).',why:'<b>gerade</b> = right now → English continuous (-ing). German has no -ing form: the present tense does the job.'},
  {q:'Ich lerne jeden Tag Deutsch.',en:'What does it mean?',o:['I learn German every day.','I am learning German right now.','I learned German every day.','I will learn German tomorrow.'],a:'I learn German every day.',why:'<b>jeden Tag / oft / immer</b> = habit → English simple present.'},
  {q:'Morgen fahre ich nach Berlin.',en:'What does it mean?',o:["I'm going to Berlin tomorrow.",'I went to Berlin yesterday.','I go to Berlin every day.','I have been to Berlin.'],a:"I'm going to Berlin tomorrow.",why:'A <b>time word for the future</b> (morgen, nächste Woche) + present tense = future plan. This is how Germans normally talk about the future.'},
@@ -926,7 +1029,7 @@ function sceneSentence(a,p,type,forceForm){
  return {de,en,tk};
 }
 function fig(x,o){
- const s=o.s||1,y=BASE,r=15*s,hy=y-78*s;
+ const s=o.s||1,y=o.y||BASE,r=15*s,hy=y-78*s;
  let g='';
  if(o.glow)g+=`<ellipse cx="${x}" cy="${y+3}" rx="${30*s}" ry="${8*s}" fill="#ffcf3f"/>`;
  g+=`<rect x="${x-11*s}" y="${y-14*s}" width="${8*s}" height="${16*s}" rx="${3*s}" fill="#4b4b55"/><rect x="${x+3*s}" y="${y-14*s}" width="${8*s}" height="${16*s}" rx="${3*s}" fill="#4b4b55"/>`;
@@ -939,24 +1042,32 @@ function fig(x,o){
  if(o.glasses)g+=`<circle cx="${x-5*s}" cy="${hy+1}" r="${4.6*s}" fill="none" stroke="#222" stroke-width="1.2"/><circle cx="${x+5*s}" cy="${hy+1}" r="${4.6*s}" fill="none" stroke="#222" stroke-width="1.2"/>`;
  return g;
 }
-function sceneSVG(o){
- const D=o.D||[],L=o.L||[],sel=o.sel||[],hy=BASE-78;
- let svg=`<svg viewBox="0 0 860 318" class="scenesvg" role="img" aria-label="People scene"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>`;
- svg+=`<line x1="10" y1="${BASE+4}" x2="850" y2="${BASE+4}" stroke="var(--line)" stroke-width="2"/>`;
- L.forEach(l=>{const x=SC[l].x,top=x>500?10:50;svg+=`<path d="M${SC.you.x+20},${hy-12} Q${(SC.you.x+x)/2},${top} ${x-12},${hy-22}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah)"/>`;});
- if(L.length)svg+=`<text x="${SC.you.x+14}" y="${hy-24}" font-size="20">💬</text>`;
+// Two drawings of the same scene: one row on wide screens, 4 + 2 on phones (CSS shows one).
+const SLAY={
+ wide:{cls:'sc-wide',vb:'0 60 860 258',X:{you:70,anna:205,ben:300,lena:445,kids:605,becker:775},Y:{},fs:[15,12,11,12],lines:[[10,850,BASE]],tops:[50,10]},
+ narrow:{cls:'sc-narrow',vb:'0 62 430 440',X:{you:52,anna:160,ben:268,becker:378,lena:130,kids:300},Y:{lena:BASE+198,kids:BASE+198},fs:[16,13,11.5,12.5],lines:[[8,422,BASE],[8,422,BASE+198]],tops:[92,64]}
+};
+function sceneSVG(o){return sceneOne(o,SLAY.wide)+sceneOne(o,SLAY.narrow);}
+function sceneOne(o,ly){
+ const D=o.D||[],L=o.L||[],sel=o.sel||[],X=id=>ly.X[id],Y=id=>ly.Y[id]||BASE,[f1,f2,f3,f4]=ly.fs;
+ const hyOf=id=>Y(id)-78;
+ let svg=`<svg viewBox="${ly.vb}" class="scenesvg ${ly.cls}" role="img" aria-label="People scene"><defs><marker id="ah-${ly.cls}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>`;
+ ly.lines.forEach(([a,b,y])=>svg+=`<line x1="${a}" y1="${y+4}" x2="${b}" y2="${y+4}" stroke="var(--line)" stroke-width="2"/>`);
+ const hy=hyOf('you');
+ L.forEach(l=>{const x=X(l),far=Math.abs(x-X('you'))>(ly.cls==='sc-wide'?400:250),top=far?ly.tops[1]:ly.tops[0];svg+=`<path d="M${X('you')+20},${hy-12} Q${(X('you')+x)/2},${top} ${x-12},${hyOf(l)-22}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah-${ly.cls})"/>`;});
+ if(L.length)svg+=`<text x="${X('you')+14}" y="${hy-24}" font-size="20">💬</text>`;
  for(const id of ['you','anna','ben','lena','kids','becker']){
-  const c=SC[id],glow=D.includes(id),sc=sel.includes(id);
+  const c=SC[id],x=X(id),y=Y(id),h=hyOf(id),glow=D.includes(id),sc=sel.includes(id);
   let g=`<g class="fig${o.click?' clk':''}" data-id="${id}">`;
-  if(o.click)g+=`<rect x="${id==='kids'?c.x-72:c.x-34}" y="${hy-34}" width="${id==='kids'?144:68}" height="${BASE-hy+66}" rx="12" fill="${sc?'var(--S)':'rgba(0,0,0,0.001)'}" stroke="${sc?'var(--accent)':'var(--line)'}" stroke-width="${sc?3:1}" stroke-dasharray="6 4"/>`;
-  if(id==='kids')[[-40,'#f4a261',0],[0,'#2a9d8f',1],[40,'#e76f51',0]].forEach(([dx,col,f])=>g+=fig(c.x+dx,{s:.62,c:col,f,glow}));
-  else g+=fig(c.x,{c:c.c,f:c.f,glasses:c.glasses,tie:c.tie,glow});
-  g+=`<text x="${c.x}" y="${BASE+24}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${c.name}</text><text x="${c.x}" y="${BASE+40}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">${c.sub}</text><text x="${c.x}" y="${BASE+55}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".55">${c.en}</text>`;
-  if(L.includes(id))g+=`<text x="${c.x}" y="${BASE+73}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent)">👂 listening</text>`;
+  if(o.click)g+=`<rect x="${id==='kids'?x-72:x-34}" y="${h-34}" width="${id==='kids'?144:68}" height="${y-h+66}" rx="12" fill="${sc?'var(--S)':'rgba(0,0,0,0.001)'}" stroke="${sc?'var(--accent)':'var(--line)'}" stroke-width="${sc?3:1}" stroke-dasharray="6 4"/>`;
+  if(id==='kids')[[-40,'#f4a261',0],[0,'#2a9d8f',1],[40,'#e76f51',0]].forEach(([dx,col,f])=>g+=fig(x+dx,{s:.62,c:col,f,glow,y}));
+  else g+=fig(x,{c:c.c,f:c.f,glasses:c.glasses,tie:c.tie,glow,y});
+  g+=`<text x="${x}" y="${y+24}" text-anchor="middle" font-size="${f1}" font-weight="700" fill="currentColor">${c.name}</text><text x="${x}" y="${y+24+f2+4}" text-anchor="middle" font-size="${f2}" fill="currentColor" opacity=".8">${c.sub}</text><text x="${x}" y="${y+24+f2+f3+8}" text-anchor="middle" font-size="${f3}" fill="currentColor" opacity=".55">${c.en}</text>`;
+  if(L.includes(id))g+=`<text x="${x}" y="${y+24+f2+f3+f4+14}" text-anchor="middle" font-size="${f4}" font-weight="600" fill="var(--accent)">listening</text>`;
   svg+=g+'</g>';
  }
- if(o.icon)D.forEach(d=>{const x=SC[d].x,y=d==='kids'?BASE-78*.62-26:hy-26;svg+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="24">${o.icon}</text>`;});
- if(o.item){const xs=o.itemOwners.map(d=>SC[d].x);const x=xs.length>1?(Math.min(...xs)+Math.max(...xs))/2:xs[0]+(o.itemOwners[0]==='kids'?78:36);svg+=`<text x="${x}" y="${BASE}" text-anchor="middle" font-size="30">${o.item}</text>`;}
+ if(o.icon)D.forEach(d=>{const x=X(d),y=d==='kids'?Y(d)-78*.62-26:hyOf(d)-26;svg+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="24">${o.icon}</text>`;});
+ if(o.item){const ow=o.itemOwners,sameRow=ow.every(d=>Y(d)===Y(ow[0])),xs=ow.map(X);const x=ow.length>1&&sameRow?(Math.min(...xs)+Math.max(...xs))/2:xs[0]+(ow[0]==='kids'?78:36);svg+=`<text x="${x}" y="${Y(ow[0])}" text-anchor="middle" font-size="30">${o.item}</text>`;}
  return svg+'</svg>';
 }
 const ITEMS=[{de:'Ball',g:'m',ic:'⚽',en:'ball'},{de:'Tasche',g:'f',ic:'👜',en:'bag'},{de:'Fahrrad',g:'n',ic:'🚲',en:'bike'},{de:'Handy',g:'n',ic:'📱',en:'phone'},{de:'Bücher',g:'pl',ic:'📚',en:'books'}];
@@ -973,11 +1084,10 @@ function genSceneSay(){
  const v=VB(a.v);c.push(sceneSentence(a,p,type,pick(uniq(v.f).filter(f=>f!==v.f[p.vi]))).de);
  c=uniq(c).filter(x=>x!==s.de);
  for(const x of ['ich','du','er','wir','ihr','siePl'])if(c.length<3){const y=sceneSentence(a,PER(x),type).de;if(y!==s.de&&!c.includes(y))c.push(y);}
- const verbLine=`${v.inf}: ${p.nom} → <b>${v.f[p.vi]}</b>`;
  return {kind:'mc',key:`ss|${L}|${D}|${ai}|${type}`,visual:sceneSVG({L,D,icon:a.ic}),
   prompt:`You talk to <b>${names(L)}</b>. The <span style="background:#ffcf3f;color:#222;padding:0 4px;border-radius:4px">glowing</span> person(s) do it: ${a.ic} <i>${a.comp} ${a.v}</i>`,
-  en:`<b>${TYPELAB(a)[type]}.</b> Which sentence is right from YOUR point of view?`,options:[s.de,...shuffle(c).slice(0,3)],answer:s.de,full:s.de,
-  explain:`<ol><li>${reason(D,L,k)}</li><li>Verb ending for that person: ${verbLine}. ${TYNOTE[v.ty].split('.')[0]}.</li>${type!=='st'?`<li>Question → the verb moves ${type==='yn'?'to <b>position 1</b>':'right after the question word'} (no "do" in German).</li>`:''}</ol><div class="small">English: ${s.en}</div><div style="margin-top:8px">${diagram(s.tk)}</div>`};
+  instr:1,en:`<b>${TYPELAB(a)[type]}.</b> Which sentence is right from YOUR point of view?`,options:[s.de,...shuffle(c).slice(0,3)],answer:s.de,full:s.de,
+  explain:`<ol><li>${reason(D,L,k)}</li><li>Verb: ${verbWhy(v,k)}</li>${type!=='st'?`<li>Question → the verb moves ${type==='yn'?'to <b>position 1</b>':'right after the question word'} (no "do" in German).</li>`:''}</ol><div class="small">English: ${s.en}</div><div style="margin-top:8px">${diagram(s.tk)}</div>`};
 }
 function genSceneWho(){
  const {L,D,k}=sceneScenario(),p=PER(k),ai=Math.floor(Math.random()*ACTS.length),a=ACTS[ai];
@@ -994,8 +1104,8 @@ function genSceneWhose(){
  const frame=it.g==='pl'?`Das sind ___ ${it.de}.`:`Das ist ___ ${it.de}.`;
  return {kind:'mc',key:`sh|${L}|${D}|${it.de}`,visual:sceneSVG({L,D,item:it.ic,itemOwners:D}),
   prompt:`You talk to <b>${names(L)}</b> and point at the ${it.ic}. Whose is it?<br>${frame.replace('___','<u>&nbsp;___&nbsp;</u>')}`,
-  en:`The ${it.en} belongs to the <span style="background:#ffcf3f;color:#222;padding:0 4px;border-radius:4px">glowing</span> person(s).`,options:opts,answer:ans,full:frame.replace('___',ans),
-  explain:`<ol><li><b>Owner</b>: ${reason(D,L,k)}</li><li>Owner ${p.nom} → owner word <b>${p.poss}-</b> (${p.enPoss}).</li><li><b>${it.g==='pl'?'die':DEF.nom[it.g]} ${it.de}</b> is ${GN[it.g]}, after "Das ist/sind" it is nominative → ending <b>-${e||'∅ (none)'}</b> → <b>${ans}</b>.</li></ol>${articleTable('poss',p,'nom',it.g)}`};
+  instr:1,en:`The ${it.en} belongs to the <span style="background:#ffcf3f;color:#222;padding:0 4px;border-radius:4px">glowing</span> person(s).`,options:opts,answer:ans,full:frame.replace('___',ans),
+  explain:`<ol><li><b>Owner</b>: ${reason(D,L,k)}</li><li>Owner ${p.nom} → owner word <b>${p.poss}-</b> (${p.enPoss}).</li><li><b>${it.g==='pl'?'die':DEF.nom[it.g]} ${it.de}</b> is ${GN[it.g]}. In "Das ${it.g==='pl'?'sind':'ist'} …" it is the subject (nominative), so the ending is ${e?`<b>-${e}</b>`:'<b>nothing</b>'} → <b>${ans}</b>.</li></ol>${articleTable('poss',p,'nom',it.g)}`};
 }
 
 /* ============ PLACES: map (to / at / from) and cat & table ============ */
@@ -1081,7 +1191,7 @@ function catSVG(k){
 const CATNOTE='<b>Wo?</b> (where it is, no movement) → <b>dative</b>: der Tisch → <b>dem</b> Tisch, die Kiste → <b>der</b> Kiste. If the cat <i>jumps</i> there (<b>Wohin?</b>, movement) → accusative: Die Katze springt <b>auf den</b> Tisch.';
 function genCat(){
  const it=pick(CAT),others=shuffle(CAT.filter(c=>c.k!==it.k)).slice(0,3).map(c=>c.ph);
- return {kind:'mc',key:'ct|'+it.k,visual:catSVG(it.k),prompt:'Wo ist die Katze? <br>Die Katze ist <u>&nbsp;___&nbsp;</u>.',en:'Look at the picture.',options:[it.ph,...others],answer:it.ph,full:`Die Katze ist ${it.ph}.`,
+ return {kind:'mc',key:'ct|'+it.k,visual:catSVG(it.k),prompt:'Wo ist die Katze? <br>Die Katze ist <u>&nbsp;___&nbsp;</u>.',instr:1,en:'Look at the picture.',options:[it.ph,...others],answer:it.ph,full:`Die Katze ist ${it.ph}.`,
   explain:`<ol><li>${it.why} (${it.en})</li><li>${CATNOTE}</li></ol>`};
 }
 function genCatArt(){
@@ -1129,7 +1239,7 @@ Mir ist kalt.|I'm cold.|"Ich bin kalt" = I'm a cold person!
 Mir ist warm.|I'm warm / hot.|Mir ist warm. Mach das Fenster auf.
 Mir ist langweilig.|I'm bored.|"Ich bin langweilig" = I'm boring!
 Mir ist schlecht.|I feel sick (nauseous).|Mir ist schlecht.
-Mir geht's gut.|I'm fine / doing well.|Wie geht's? – Mir geht's gut, danke.
+Mir geht's gut.|I'm fine / doing well.|Wie geht's? Mir geht's gut, danke.
 Es geht mir nicht gut.|I'm not well.|Heute geht es mir nicht so gut.
 Ich freue mich.|I'm happy / glad (about something).|Ich freue mich auf das Wochenende.
 Ich vermisse dich.|I miss you.|Ich vermisse meine Familie.
@@ -1285,7 +1395,7 @@ der Hund|dog|-
 die Katze|cat|-`},
  phr:{t:'Everyday phrases',c:`Hallo! / Tschüss!|Hi! / Bye!|-
 Guten Morgen! / Guten Abend!|Good morning! / Good evening!|-
-Danke schön! – Bitte schön!|Thank you! – You're welcome!|-
+Danke schön! Bitte schön!|Thank you! You're welcome!|-
 Entschuldigung!|Excuse me! / Sorry!|-
 Wie bitte?|Pardon? (didn't hear)|-
 Ich verstehe das nicht.|I don't understand.|-
@@ -1389,7 +1499,7 @@ function save(){try{localStorage.setItem(SKEY,JSON.stringify(DB));}catch(e){}}
 
 /* ============ meaning of each option (shown when an answer is wrong) ============ */
 const GLOSS={
- zu:'to (towards a person or building: zu Anna, zum Arzt). Before an adjective: too (zu teuer)',zum:'to the (zu + dem, masc./neut.): zum Bahnhof',zur:'to the (zu + der, fem.): zur Uni',
+ zu:'to (towards a person or building: zu Anna, zum Arzt). Before an adjective: too (zu teuer)',zum:'to the (zu + dem, der/das word): zum Bahnhof',zur:'to the (zu + der, die word): zur Uni',
  nach:'to (cities, countries, nach Hause); also: after (nach dem Kurs)',bei:'at (a company or a person\'s place): bei Siemens, bei Anna; beim Arzt',beim:'at the (bei + dem): beim Arzt',
  an:'at / on (an edge or vertical surface; institutions): an der Wand, an der Uni',am:'at the / on (an + dem): am Bahnhof; days: am Montag',ans:'to the (an + das, movement): ans Meer',
  auf:'on (on top of a surface): auf dem Tisch',in:'in / into: in der Stadt (where?), in die Stadt (where to?)',im:'in the (in + dem): im Park; months: im Mai',ins:'into the (in + das, movement): ins Kino',
@@ -1400,21 +1510,22 @@ const GLOSS={
  auch:'also / too',noch:'still; another (noch ein Kaffee)',schon:'already',nur:'only',sehr:'very (+ adjective)',viel:'a lot (+ verb), much (+ noun)',viele:'many (+ plural noun)',gern:'gladly; verb + gern = like doing',lieber:'rather, prefer',
  nicht:'not (negates a verb, adjective or a noun with der/die/das)',kein:'no / not a (negates a noun with ein or no article)',keine:'no / not any (fem. or plural)',nie:'never',
  wo:'where (position)',wohin:'where to',woher:'where from',wer:'who (subject)',wen:'whom (accusative)',wem:'to whom (dative)',was:'what',wann:'when',warum:'why',
- der:'the: masc. nominative, or fem. dative',den:'the: masc. accusative, or dative plural',dem:'the: masc./neut. dative',die:'the: fem. or plural (nominative/accusative)',das:'the: neuter (nominative/accusative); also: that',
- ein:'a: masc./neut. nominative, neut. accusative',eine:'a: feminine (nominative/accusative)',einen:'a: masc. accusative',einem:'a: masc./neut. dative',einer:'a: feminine dative',
+ der:'"the", for a der word as the subject. Also a die word after mit/zu/bei (dative)',den:'"the", for a der word as the object (accusative). Also plural after mit/zu/bei',dem:'"the", for a der or das word after mit/zu/bei (dative)',die:'"the", for a die word or plural, as subject or object',das:'"the", for a das word, as subject or object. Also: that',
+ ein:'"a", for a der or das word as the subject, or a das word as the object',eine:'"a", for a die word, as subject or object',einen:'"a", for a der word as the object (accusative)',einem:'"a", for a der or das word after mit/zu/bei (dative)',einer:'"a", for a die word after mit/zu/bei (dative)',
  ich:'I',du:'you (one person, informal)',er:'he / it (masc. noun)',es:'it',wir:'we',ihr:'you all (informal); to her (dative); her / their (owner)',sie:'she / her; they / them',Sie:'you (formal)',
  mich:'me (accusative)',dich:'you (accusative)',mir:'to me / me (dative)',dir:'to you / you (dative)',ihn:'him (accusative)',ihm:'to him / to it (dative)',uns:'us / to us',euch:'you all (accusative/dative)',ihnen:'to them (dative)',Ihnen:'to you, formal (dative)',
- mag:'like (ich/er mag, + noun)','möchte':'would like (polite, now)',werde:'will (future: ich werde)',will:'want (ich will). Not "will"',bin:'am',ist:'is',habe:'have',hat:'has'
+ mag:'like (ich/er mag, + noun)','möchte':'would like (polite, now)',werde:'will (future: ich werde lernen); also: become (ich werde müde)',will:'want (ich will). Not "will"',bin:'am',ist:'is',habe:'have',hat:'has'
 };
 Object.assign(GLOSS,{'zu hause':'at home (where?)','nach hause':'(going) home (where to?)','von zu hause':'from home','noch einmal':'once more, again','ein bisschen':'a bit','gar nicht':'not at all','am liebsten':'most of all (like best)'});
 const PREPS=new Set(['zu','zum','zur','nach','bei','beim','an','am','ans','auf','in','im','ins','von','vom','aus','mit','für','um','seit','vor','ab','bis','über','unter','neben','hinter','zwischen','gegen','ohne','durch']);
 const OWN={mein:'my',dein:'your',sein:'his / its',ihr:'her / their',unser:'our',euer:'your (all)',eur:'your (all)',Ihr:'your (formal)',kein:'no / not a'};
-const ENDG={'':'masc./neut. nominative, or neut. accusative',e:'fem. or plural (nominative/accusative)',en:'masc. accusative, or dative plural',em:'masc./neut. dative',er:'fem. dative'};
+const ENDG={'':'no ending: a der or das word as the subject, or a das word as the object',e:'ending -e: a die word or plural, as subject or object',en:'ending -en: a der word as the object, or plural after mit/zu/bei',em:'ending -em: a der or das word after mit/zu/bei (dative)',er:'ending -er: a die word after mit/zu/bei (dative)'};
 function gloss(o){
  if(o==null)return '';const w=String(o).trim().replace(/[.?!,]/g,'');
+ if(/^Ihr(e|en|em|er)?$/.test(w))return w==='Ihr'?'your (formal)':`your (formal). ${cap(ENDG[w.slice(3)])}`;
  const g=GLOSS[w]||GLOSS[w.toLowerCase()];if(g)return g;
  const m=w.match(/^(mein|dein|sein|ihr|unser|euer|eur|Ihr|kein)(e|en|em|er)?$/i);
- if(m){const st=OWN[m[1]]||OWN[m[1].toLowerCase()];if(st&&!(m[1].toLowerCase()==='eur'&&!m[2]))return `${st}: ${ENDG[m[2]||'']}`;}
+ if(m){const st=OWN[m[1]]||OWN[m[1].toLowerCase()];if(st&&!(m[1].toLowerCase()==='eur'&&!m[2]))return `${st}. ${cap(ENDG[m[2]||''])}`;}
  const parts=w.split(' ');if(parts.length<=3&&PREPS.has(parts[0].toLowerCase()))return GLOSS[parts[0].toLowerCase()]||'';
  return '';
 }
@@ -1423,6 +1534,296 @@ function meaningLines(q,chosen){
  const a=m(chosen),b=m(q.answer);
  if(!a&&!b)return '';
  return `<div class="small" style="margin:-4px 0 8px">${a?`<div>Your choice <b>${esc(chosen)}</b>: ${esc(a)}</div>`:''}${b?`<div>Answer <b>${esc(q.answer)}</b>: ${esc(b)}</div>`:''}</div>`;
+}
+
+/* ============ word hints: hover (mouse) or tap (touch) shows a short translation ============ */
+// Words not covered by the decks or drills: one "german|english" pair per line
+const LEX=`fußball|football (soccer) · der Fußball
+haus|house · das Haus
+bahnhof|station · der Bahnhof
+kino|cinema · das Kino
+arzt|doctor · der Arzt
+uni|university · die Uni
+eltern|parents · die Eltern (plural only)
+deutsch|German (the language) · Deutsch
+gut|good, well
+film|film, movie · der Film
+geschenk|present, gift · das Geschenk
+gehört|belongs (gehören: Das gehört mir = That is mine); also: heard (Perfekt of hören)
+hause|home: nach Hause (going home), zu Hause (at home)
+indien|India
+uhr|o'clock; clock, watch · die Uhr
+teuer|expensive
+war|was · sein in the past, form for ich, er/sie/es
+waren|were · sein in the past, form for wir, sie/Sie
+hatte|had · haben in the past, form for ich, er/sie/es
+musste|had to · müssen in the past, form for ich, er/sie/es
+gerade|right now, at the moment
+pizza|pizza · die Pizza
+jacke|jacket · die Jacke
+kiste|box · die Kiste
+zwei|two
+jahren|years: vor zwei Jahren (two years ago), seit zwei Jahren (for two years) · das Jahr
+jahre|years · die Jahre (plural of das Jahr)
+informatik|computer science · die Informatik
+deutschland|Germany
+supermarkt|supermarket · der Supermarkt
+zug|train · der Zug
+schlecht|bad
+paris|Paris
+wien|Vienna
+hunger|hunger · der Hunger. Hunger haben = to be hungry
+kurs|course · der Kurs
+hab|have (spoken short form of habe)
+wetter|weather · das Wetter
+nickerchen|nap · das Nickerchen
+schokolade|chocolate · die Schokolade
+gar|gar nicht = not at all
+bitte|please; also: you're welcome
+interessant|interesting
+fisch|fish · der Fisch
+hilfe|help · die Hilfe
+wort|word · das Wort
+alt|old
+groß|big, tall
+größer|bigger, taller (groß → größer)
+antwort|answer · die Antwort
+richtig|right, correct
+euro|euro · der Euro
+liebe|love · lieben, form for ich; also the noun: die Liebe (love)
+danke|thank you
+lange|long, for a long time
+musik|music · die Musik
+abend|evening · der Abend
+ganz|quite, fairly (ganz gut); also: whole, completely
+bisschen|ein bisschen = a bit, a little
+schön|nice, beautiful
+mensa|university canteen · die Mensa
+mail|email · die E-Mail
+lieb|dear, kind. Ich hab dich lieb = I love you (family, friends)
+cool|cool
+schnell|fast, quickly
+kalt|cold
+jeden|every (a der word as the object): jeden Tag = every day
+tag|day · der Tag
+reis|rice · der Reis
+siemens|Siemens (a company)
+präsens|present tense
+park|park · der Park
+sport|sport · der Sport
+test|test · der Test
+freitag|Friday · der Freitag
+montag|Monday · der Montag
+nett|nice, kind
+besonders|especially, particularly. nicht besonders = not particularly
+geburtstag|birthday · der Geburtstag
+mai|May · der Mai
+zucker|sugar · der Zucker
+bild|picture · das Bild
+wand|wall · die Wand
+entwickler|developer · der Entwickler
+liebsten|am liebsten = most of all (what you like best)
+rptu|RPTU (the university in Kaiserslautern)
+kaiserslautern|Kaiserslautern (a city)
+angst|fear · die Angst. Angst haben = to be afraid
+einmal|once. noch einmal = once more
+freue|ich freue mich = I am glad. Ich freue mich auf … = I look forward to …
+langweilig|boring
+wirklich|really
+echt|really (casual)
+sehr|very
+total|totally (casual)
+ziemlich|quite, rather
+so|so; also: like this
+morgen|tomorrow; der Morgen = the morning
+heute|today
+hier|here
+da|there; also: here (Ich bin da = I am here)
+ja|yes
+nein|no
+und|and
+oder|or
+aber|but
+gefahren|gone, travelled (by vehicle) · Perfekt of fahren: ich bin gefahren
+gegessen|eaten · Perfekt of essen: ich habe gegessen
+gereist|travelled · Perfekt of reisen: ich bin gereist
+gelernt|learned · Perfekt of lernen: ich habe gelernt
+gespielt|played · Perfekt of spielen: ich habe gespielt
+gegangen|gone (on foot) · Perfekt of gehen: ich bin gegangen
+gesehen|seen · Perfekt of sehen: ich habe gesehen
+aufgestanden|got up · Perfekt of aufstehen: ich bin aufgestanden`;
+// Verb meanings; XV adds verbs that only appear in sentences: "infinitive|meaning|six forms"
+const VEN=Object.fromEntries(`sein|to be
+haben|to have
+werden|to become; also forms the future (ich werde lernen)
+wissen|to know (a fact)
+machen|to do, to make
+lernen|to learn, to study
+spielen|to play
+wohnen|to live (where you live)
+kommen|to come
+trinken|to drink
+kaufen|to buy
+hören|to hear, to listen to
+kochen|to cook
+schreiben|to write
+gehen|to go (on foot)
+suchen|to look for, to search
+brauchen|to need
+besuchen|to visit
+verstehen|to understand
+arbeiten|to work
+finden|to find
+tanzen|to dance
+sprechen|to speak
+essen|to eat
+helfen|to help
+nehmen|to take
+sehen|to see, to watch
+lesen|to read
+fahren|to go by vehicle, to drive
+geben|to give
+treffen|to meet
+vergessen|to forget
+tragen|to wear, to carry
+laufen|to run, to walk
+schlafen|to sleep
+mögen|to like
+möchten|would like
+können|can, to be able to
+müssen|must, to have to
+wollen|to want
+dürfen|may, to be allowed to`.split('\n').map(x=>x.split('|')));
+const XV=`kennen|to know a person or place|kenne,kennst,kennt,kennen,kennt,kennen
+warten|to wait|warte,wartest,wartet,warten,wartet,warten
+lieben|to love|liebe,liebst,liebt,lieben,liebt,lieben
+danken|to thank|danke,dankst,dankt,danken,dankt,danken
+schwimmen|to swim|schwimme,schwimmst,schwimmt,schwimmen,schwimmt,schwimmen
+studieren|to study (at university)|studiere,studierst,studiert,studieren,studiert,studieren
+fliegen|to fly|fliege,fliegst,fliegt,fliegen,fliegt,fliegen
+liegen|to lie (flat), to be located|liege,liegst,liegt,liegen,liegt,liegen
+hängen|to hang|hänge,hängst,hängt,hängen,hängt,hängen
+beginnen|to begin, to start|beginne,beginnst,beginnt,beginnen,beginnt,beginnen
+gefallen|to please: Es gefällt mir = I like it|gefalle,gefällst,gefällt,gefallen,gefallt,gefallen
+schmecken|to taste|schmecke,schmeckst,schmeckt,schmecken,schmeckt,schmecken
+gehören|to belong (to)|gehöre,gehörst,gehört,gehören,gehört,gehören
+reisen|to travel|reise,reist,reist,reisen,reist,reisen
+parken|to park|parke,parkst,parkt,parken,parkt,parken`.split('\n').map(x=>{const [inf,m,f]=x.split('|');return {inf,m,f:f.split(',')};});
+// English to German for words the decks do not give one-to-one
+const LEXEN=`I|ich;me|mich / mir;you|du / ihr / Sie;he|er;she|sie;it|es;we|wir;they|sie;him|ihn / ihm;her|sie / ihr;us|uns;them|sie / ihnen;my|mein;your|dein / euer / Ihr;his|sein;our|unser;their|ihr;the|der / die / das;a|ein / eine;an|ein / eine;is|ist;am|bin;are|bist / sind / seid;has|hat;have|habe / haben;not|nicht;no|nein / kein;yes|ja`;
+// Grammar terms in plain words: [term, meaning, example]. Feeds the popup, the "Grammar words" deck and Learn section 11.
+const GRAMS=[
+ ['subject','Who or what does the action. In German this is the nominative.','Anna lernt. Der Hund schläft.'],
+ ['object','Who or what the action is done to. In German this is the accusative.','Ich sehe den Hund.'],
+ ['nominative','The subject form: who or what does the action. Ask: Wer? Was?','Der Hund schläft.'],
+ ['accusative','The direct object form: who or what the action is done to. Ask: Wen? Was? Also used after für, ohne, durch, gegen, um.','Ich sehe den Hund.'],
+ ['dative','The "to whom / for whom" form. Ask: Wem? Also used after mit, zu, bei, aus, von, nach, seit.','Ich gebe dem Mann das Buch.'],
+ ['masculine','A der word. Its article is der as the subject.','der Mann, der Tisch'],
+ ['feminine','A die word.','die Frau, die Tasche'],
+ ['neuter','A das word.','das Kind, das Buch'],
+ ['plural','More than one. The article is die as subject or object, and den after mit, zu, bei (dative).','die Bücher, mit den Büchern'],
+ ['infinitive','The dictionary form of a verb, usually ending in -en.','lernen, fahren'],
+ ['stem','The verb without its -en ending. The person endings are added to it.','lernen → lern- → ich lerne'],
+ ['conjugated','The verb with the ending for its person.','ich lerne, du lernst, er lernt'],
+ ['possessive','An owner word.','mein (my), dein (your), sein (his), ihr (her / their)'],
+ ['modal','A helper verb such as können, müssen, wollen, dürfen. The second verb goes to the end.','Ich kann gut kochen.'],
+ ['separable','A verb whose front part moves to the end of the sentence.','anrufen → Ich rufe dich an.'],
+ ['sub-clause','A part of a sentence that starts with weil, dass, wenn or ob. Its verb goes to the end.','…, weil ich müde bin.'],
+ ['conjunction','A linking word between two parts of a sentence.','und, aber, weil, dass'],
+ ['inversion','Something other than the subject comes first, so the subject moves after the verb.','Heute lerne ich.'],
+ ['imperative','A command.','Komm! Kommen Sie!'],
+ ['Perfekt','The spoken past: haben or sein, plus a past form at the end.','Ich habe gelernt. Ich bin gefahren.'],
+ ['participle','The past form at the end of a Perfekt sentence.','gelernt, gegangen'],
+ ['adverb','A word that says how, when or how much.','gern, sehr, heute']
+];
+const GRAM=Object.fromEntries(GRAMS.map(([t,m,e])=>[t.toLowerCase(),`${m} Example: ${e}`]));
+GRAM.masc=GRAM.masculine;GRAM.fem=GRAM.feminine;GRAM.neut=GRAM.neuter;
+DECKS.gram={t:'Grammar words'};CARDS.gram=GRAMS.map(([t,m,e])=>({id:'gram|'+t,de:t,en:m,ex:e}));
+const GRAM_RE=/\b(nominative|accusative|dative|masculine|feminine|neuter|masc\.|fem\.|neut\.|conjugated|infinitive|possessive|sub-clause|modal|separable|inversion|imperative|Perfekt|participle|conjunction|adverb)\b/gi;
+const EN_COMMON=new Set('the a an is are am was were be do does did which what who whom here there this that it its to of and or not with for say said right correct sentence point view your you from talk now about original new glowing person people look at ending verb who whose belongs ask question statement me my he she they we us them his her our their i in on so will also'.split(' '));
+let HDE=null,HEN=null;
+function hintDicts(){
+ if(HDE)return;HDE=new Map();HEN=new Map();
+ const de=(w,t)=>{w=w.toLowerCase();if(w&&!HDE.has(w))HDE.set(w,t);};
+ const en=(w,g)=>{w=w.toLowerCase().trim();if(!w||/\s/.test(w))return;const a=HEN.get(w)||[];if(!a.includes(g)&&a.length<4)a.push(g);HEN.set(w,a);};
+ const bare=x=>x.replace(/\(.*?\)/g,'').replace(/[?!.…]/g,'').trim();
+ const ART={m:'der',f:'die',n:'das'};
+ // hand-written meanings first: they win over generated ones
+ LEX.split('\n').forEach(x=>{const [g,e]=x.split('|');if(e)de(g.trim(),e.trim());});
+ for(const [k,v] of Object.entries(GLOSS))if(!k.includes(' ')&&k!=='Sie'&&k!=='Ihnen')de(k,v);
+ LEXEN.split(';').forEach(x=>{const [e,g]=x.split('|');if(g)HEN.set(e.toLowerCase(),[g]);});
+ // verbs: every form → meaning, infinitive and persons
+ for(const v of [...VERBS.map(x=>({inf:x.inf,m:VEN[x.inf],f:x.f})),...XV]){if(!v.m)continue;
+  uniq(v.f).forEach(f=>{const rows=ROWNAMES.filter((r,j)=>v.f[j]===f);de(f,f===v.inf?`${v.m}. Also the form for ${rows.join(', ')}`:`${v.inf} (${v.m}), form for ${rows.join(', ')}`);});
+  v.m.split(/[,;]/).forEach(p=>{const w=p.replace(/\(.*?\)/g,'').replace(/^\s*to /,'').trim();if(!/\s/.test(w))en(w,v.inf);});}
+ // reverse for hand-written words: each one-word English meaning → the German word
+ LEX.split('\n').forEach(x=>{const [g,e]=x.split('|');if(!e)return;const [mean,show]=e.split(' · ');
+  mean.split(/[,;]/).forEach(p=>{const w=p.replace(/\(.*?\)/g,'').trim();if(w&&!/[\s=:]/.test(w))en(w,show||g);});});
+ // nouns
+ for(const n of NOUNS){de(n.de,`${n.en} · ${ART[n.g]} ${n.de}`);en(n.en.split(' (')[0],`${ART[n.g]} ${n.de}`);if(n.pl){de(n.pl,`${n.enPl} · die ${n.pl} (plural)`);en(n.enPl,`die ${n.pl}`);}if(n.plDat)de(n.plDat,`${n.enPl} · die ${n.pl} (plural, after mit/zu/bei)`);}
+ for(const it of ITEMS)if(it.g!=='pl'){de(it.de,`${it.en} · ${ART[it.g]} ${it.de}`);en(it.en,`${ART[it.g]} ${it.de}`);}
+ // flashcards: single words, and "a / b" pairs that line up with the English
+ for(const [k,list] of Object.entries(CARDS)){if(k==='core')continue;
+  for(const c of list){const ds=c.de.split(' / '),es=c.en.split(' / ');const pairs=ds.length===es.length?ds.map((d,i)=>[d,es[i]]):[[ds[0],c.en]];
+   for(const [d0,e0] of pairs){const d=bare(d0),m=d.match(/^(der|die|das) (\S+)$/);
+    if(m){de(m[2],`${e0} · ${d}`);en(bare(e0),d);}else if(!/\s/.test(d)){de(d,e0);en(bare(e0),d);}}}}
+}
+const CAPS={Sie:'you (formal)',Ihnen:'to you (formal)',Ihr:'your (formal)',Ihre:1,Ihren:1,Ihrem:1,Ihrer:1};
+function hintFor(w,lang,atStart){
+ hintDicts();
+ if(lang==='en'){const k=w.toLowerCase();const a=HEN.get(k)||(k.length>3&&(HEN.get(k.replace(/ies$/,'y'))||HEN.get(k.replace(/s$/,''))||HEN.get(k.replace(/es$/,''))||HEN.get(k.replace(/ing$/,''))||HEN.get(k.replace(/ing$/,'e'))));return a?a.join(' / '):'';}
+ if(CAPS[w]){const formal=CAPS[w]===1?gloss(w):CAPS[w],low=HDE.get(w.toLowerCase())||gloss(w.toLowerCase());return atStart?`${low}. Or, as ${w} (formal): ${formal}`:formal;}
+ return HDE.get(w.toLowerCase())||gloss(w)||'';
+}
+// Boxes that get word hints. auto: German and English words; deonly: only German words (instructions stay plain)
+const HINT_BOX=[['.big','de'],['.fb .full','de'],['.prompt.tr','auto'],['.prompt','deonly'],['.en.instr','deonly'],['.en','auto']];
+const WORD_RE=/([A-Za-zÄÖÜäöüß]+)/;
+// Letters only, lower case: used to hide hints that would reveal the answer
+const hintKey=x=>String(x||'').toLowerCase().replace(/[^a-zäöüß]/g,'');
+function wordLang(w,node){const l=w.toLowerCase(),d=HDE.has(l)||!!CAPS[w]||!!gloss(w),e=EN_COMMON.has(l)||HEN.has(l);return d&&!e?'de':e&&!d?'en':node;}
+function guessLang(parts){let d=0,e=0;for(let i=1;i<parts.length;i+=2){const w=parts[i].toLowerCase();if(EN_COMMON.has(w))e++;else if(HDE.has(w))d++;}return e>d?'en':'de';}
+function hintWrap(root){
+ if(!root)return;hintDicts();
+ for(const [sel,def] of HINT_BOX)root.querySelectorAll(sel).forEach(el=>{
+  if(el.dataset.h)return;el.dataset.h='1';const ans=el.dataset.ans&&el.dataset.ans.length>1?el.dataset.ans:'';
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  let before='';
+  for(const n of nodes){
+   const t=n.data,parts=t.split(WORD_RE);
+   if(parts.length<2||n.parentElement.closest('.w,button,svg,u')){before+=t;continue;}
+   const lang=def==='auto'?guessLang(parts):def==='deonly'?'de':def;const frag=document.createDocumentFragment();let any=false;
+   parts.forEach((p,i)=>{
+    if(i%2){const atStart=/(^\s*|[.?!:]\s+)$/.test(before);const L2=def==='de'||def==='en'?def:wordLang(p,lang);let h=def==='deonly'&&L2!=='de'?'':hintFor(p,L2,atStart);if(h&&ans&&hintKey(h).includes(ans))h='';
+     if(h){const s=document.createElement('span');s.className='w';s.textContent=p;s.dataset.t=h;frag.append(s);any=true;}else frag.append(p);}
+    else if(p)frag.append(p);
+    before+=p;});
+   if(any)n.replaceWith(frag);
+  }});
+ // grammar terms anywhere else in the page
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(tw.nextNode()){const n=tw.currentNode;if(GRAM_RE.test(n.data)&&!n.parentElement.closest('.w,button,svg,select,option,.big,.prompt,.en,.fb .full,.gloss,.fcard'))nodes.push(n);GRAM_RE.lastIndex=0;}
+ for(const n of nodes){const frag=document.createDocumentFragment();let last=0;
+  n.data.replace(GRAM_RE,(m,_,off)=>{frag.append(n.data.slice(last,off));const s=document.createElement('span');s.className='w gram';s.textContent=m;s.dataset.t=GRAM[m.toLowerCase().replace('.','')];frag.append(s);last=off+m.length;return m;});
+  frag.append(n.data.slice(last));n.replaceWith(frag);}
+}
+let tipEl=null;
+function tipShow(w){
+ if(!tipEl){tipEl=document.createElement('div');tipEl.id='tip';tipEl.setAttribute('role','tooltip');document.body.append(tipEl);}
+ tipHide();w.classList.add('on');
+ tipEl.innerHTML=`<b>${esc(w.textContent)}</b>${esc(w.dataset.t)}`;tipEl.hidden=false;
+ const r=w.getBoundingClientRect(),t=tipEl.getBoundingClientRect();
+ const x=Math.max(8,Math.min(r.left+r.width/2-t.width/2,innerWidth-t.width-8));let y=r.top-t.height-8;if(y<8)y=r.bottom+8;
+ tipEl.style.left=x+'px';tipEl.style.top=y+'px';
+}
+function tipHide(){if(tipEl)tipEl.hidden=true;document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));}
+function hintInit(){
+ const main=document.getElementById('main');
+ new MutationObserver(()=>requestAnimationFrame(()=>hintWrap(main))).observe(main,{childList:true,subtree:true});
+ hintWrap(main);
+ document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){const w=e.target.closest('.w');if(w)tipShow(w);}});
+ document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest('.w'))tipHide();});
+ document.addEventListener('click',e=>{const w=e.target.closest('.w');if(w&&!w.closest('button')){if(!w.classList.contains('on'))tipShow(w);else tipHide();}else tipHide();},true);
+ addEventListener('scroll',tipHide,{passive:true});addEventListener('hashchange',tipHide);
 }
 
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
@@ -1491,11 +1892,11 @@ const state={view:'home',mode:null,q:null,colors:true,orderPat:'all',smallCat:'a
 const TOPICS=['scene','places','order','fix','persp','verbs','tense','cases','pron','small','words','like'];
 const SUB={scene:'Who is talking to whom: ich, du, ihr, Sie, er, sie',places:'to, at, from: zum, im, nach, bei, aus',order:'Where the verb goes',fix:'Find the wrong word and replace it',persp:'Change the person: ich → er → wir',verbs:'Verb endings and stem changes',tense:'Present, past, future',cases:'der / den / dem, mein / meinen / meinem',pron:'mich / mir, ihn / ihm',small:'to, at, on, as, from, too, very',words:'mag / gern, wo / wohin, kein / nicht',like:'gern, lieber, sehr, wirklich, echt'};
 function nav(){
- const b=(k,label)=>`<button class="${state.view===k?'on':''}" data-go="${k}">${label}${k==='review'&&DB.mistakes.length?`<span class="badge">${DB.mistakes.length}</span>`:''}</button>`;
+ const b=(k,label,cls='')=>`<button class="${state.view===k?'on':''} ${cls}" data-go="${k}">${ICP[k]?icon(k):''}<span>${label}</span>${k==='review'&&DB.mistakes.length?`<span class="badge">${DB.mistakes.length}</span>`:''}</button>`;
  const inP=state.view==='mixed'||TOPICS.includes(state.view);
  const item=(k,t,sub)=>`<div class="ddi ${state.view===k?'on':''}" data-go="${k}"><div><b>${t}</b><span>${sub}</span></div></div>`;
  const dd=`<div class="dd"><button class="${inP?'on':''}">Practice ▾</button><div class="ddp"><div>${item('mixed','All topics mixed','Recommended daily session')}${TOPICS.map(k=>item(k,MODS[k].title,SUB[k])).join('')}</div></div></div>`;
- document.getElementById('nav').innerHTML=[b('learn','Learn'),dd,b('cards','Cards'),b('review','Review')].join('');
+ document.getElementById('nav').innerHTML=[b('home','Home','mob'),b('learn','Learn'),dd,b('cards','Cards'),b('review','Review')].join('');
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }
 function go(v){
@@ -1510,7 +1911,7 @@ function go(v){
  nextQ();
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);return;}
+ const b=e.target.closest('[data-go]');if(b){if(b.dataset.deck){state.deck=b.dataset.deck;state.card=null;state.cardOpts=null;}go(b.dataset.go);return;}
  const t=e.target.closest('[data-sub]');if(t){state.sub[state.view]=t.dataset.sub;go(state.view);return;}
 });
 
@@ -1527,9 +1928,9 @@ function home(){
  <section class="card start"><h1>German practice</h1>
   <p class="muted">One question at a time. Every answer explains why.</p>
   <div class="row"><button class="btn lg" data-go="mixed">Start practice</button>${n?`<button class="btn ghost lg" data-go="review">Review mistakes (${n})</button>`:''}</div></section>
- <h2>Practice one topic</h2>
+ <h2>Practice by topic</h2>
  <div class="list">${TOPICS.map(row).join('')}</div>
- <h2>Learn and remember</h2>
+ <h2>Learn</h2>
  <div class="list"><div class="li" data-go="learn"><div><b>Rules</b><span>Short explanations with tables</span></div><i class="chev">›</i></div><div class="li" data-go="cards"><div><b>Flashcards</b><span>Words, phrases and the core tables</span></div><i class="chev">›</i></div></div>
  <div class="foot"><span></span><button class="btn ghost tiny" id="reset">Reset progress</button></div></div>`;
  const rb=document.getElementById('reset');rb.onclick=()=>{if(rb.dataset.arm){DB={stats:{},mistakes:[],days:{},cards:{}};save();home();nav();return;}rb.dataset.arm='1';rb.textContent='Click again to delete all progress';setTimeout(()=>{if(rb.isConnected){delete rb.dataset.arm;rb.textContent='Reset progress';}},4000);};
@@ -1567,8 +1968,8 @@ function subTabs(){
  return `<div class="subtabs"><button class="${state.sub[v]==='explore'?'on':''}" data-sub="explore">Explore</button><button class="${state.sub[v]==='practice'?'on':''}" data-sub="practice">Practise</button></div>`;
 }
 function header(mod){
- const pre=state.mode==='mixed'?'Mixed practice':state.mode==='review'?'Review mistakes':'Practice';
- return `${subTabs()}<div class="qhead"><div><div class="tag">${pre}</div><div class="qtitle">${MODS[mod].title}</div></div></div>`;
+ const pre=state.mode==='mixed'?'Mixed · ':state.mode==='review'?'Review · ':'';
+ return `${subTabs()}<div class="qhead"><div class="qtitle">${pre}${MODS[mod].title}</div></div>`;
 }
 function nextBtn(){return `<div class="row" style="margin-top:12px"><button class="btn" id="next">Next →</button></div>`;}
 function bindNext(){document.getElementById('next').onclick=nextQ;nav();}
@@ -1577,14 +1978,22 @@ function bindNext(){document.getElementById('next').onclick=nextQ;nav();}
 function showMC(q,mod){
  state.q=q;state.answered=false;
  const opts=shuffle(q.options);state.opts=opts;
- const smallSel=(state.mode==='small'&&mod==='small')?`<div class="row small" style="margin-bottom:6px">Topic: ${Object.entries(SMALLCAT).map(([k,v])=>`<button class="chipbtn ${state.smallCat===k?'on':''}" data-sc="${k}">${v}</button>`).join('')}</div>`:'';
+ const smallSel=(state.mode==='small'&&mod==='small')?`<div class="ctl"><span class="lbl">Topic</span><select class="sel" id="scat">${Object.entries(SMALLCAT).map(([k,v])=>`<option value="${k}" ${state.smallCat===k?'selected':''}>${v}</option>`).join('')}</select></div>`:'';
  document.getElementById('main').innerHTML=`<div class="card">${header(mod)}${smallSel}
  ${q.visual?`<div class="visual">${q.visual}</div>`:''}
- <div class="prompt">${q.prompt}</div><div class="en">${q.en||''}</div>
+ <div class="prompt" data-ans="${esc(hintKey(q.answer))}">${q.prompt}</div><div class="en instr">${q.en||''}</div>
  <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span>${esc(o)}</button>`).join('')}</div>
  <div id="fb"></div></div>`;
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMC(+b.dataset.i));
- document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{state.smallCat=b.dataset.sc;nextQ();});
+ const sc=document.getElementById('scat');if(sc)sc.onchange=e=>{state.smallCat=e.target.value;nextQ();};
+}
+// Feedback layout: explanation on the left, table or diagram on the right (stacked on phones)
+function explainBox(html){
+ const t=document.createElement('div');t.innerHTML=html;
+ const vis=[...t.children].filter(el=>el.tagName==='TABLE'||el.classList.contains('clause')||el.querySelector('.clause,table'));
+ if(!vis.length)return `<div class="explain">${html}</div>`;
+ const v=document.createElement('div');v.className='ex-vis';vis.forEach(el=>v.append(el));
+ return `<div class="explain ex2"><div class="ex-txt">${t.innerHTML}</div>${v.outerHTML}</div>`;
 }
 function answerMC(i){
  if(state.answered)return;state.answered=true;
@@ -1592,7 +2001,7 @@ function answerMC(i){
  document.querySelectorAll('.opt').forEach((b,j)=>{if(state.opts[j]===q.answer)b.classList.add('good');else if(j===i)b.classList.add('wrong');b.disabled=true;});
  record(state.qmod,ok,q);
  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct':'✗ Incorrect. You chose “'+esc(state.opts[i])+'”, the answer is “'+esc(q.answer)+'”'}</div>
- <div class="full">${esc(q.full)}</div>${ok?'':meaningLines(q,state.opts[i])}<div class="explain">${q.explain}</div>${nextBtn()}</div>`;
+ <div class="full">${esc(q.full)}</div>${ok?'':meaningLines(q,state.opts[i])}${explainBox(q.explain)}${nextBtn()}</div>`;
  bindNext();
 }
 
@@ -1602,7 +2011,7 @@ function showFix(q){
  const qq=q.q;
  document.getElementById('main').innerHTML=`<div class="card">${header(state.qmod)}
  ${qq.visual?`<div class="visual">${qq.visual}</div>`:''}
- <div class="prompt">One word is wrong. Click it.</div><div class="en">${qq.en||''}</div>
+ <div class="prompt">One word is wrong. Click it.</div><div class="en instr">${qq.en||''}</div>
  <div class="fixline">${q.toks.map((t,i)=>`<span class="fixw" data-i="${i}">${esc(t.t)}</span>`).join(' ')}</div>
  <div id="fixmsg" class="small muted"></div><div id="fixopts"></div><div id="fb"></div></div>`;
  document.querySelectorAll('.fixw').forEach(el=>el.onclick=()=>{
@@ -1624,7 +2033,7 @@ function answerFix(i){
  record('fix',ok,q);
  const right=state.opts[i]===qq.answer;
  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct: found and fixed':right?'✓ Fixed, but it took more than one click to find (saved for review)':'✗ The right replacement is “'+esc(qq.answer)+'”'}</div>
- <div class="full"><s class="muted">${esc(q.wrong)}</s> → <b>${esc(qq.answer)}</b>: ${esc(qq.full)}</div><div class="explain">${qq.explain}</div>${nextBtn()}</div>`;
+ <div class="full"><s class="muted">${esc(q.wrong)}</s> → <b>${esc(qq.answer)}</b>: ${esc(qq.full)}</div>${explainBox(qq.explain)}${nextBtn()}</div>`;
  bindNext();
 }
 
@@ -1657,6 +2066,8 @@ function checkWho(){
 }
 
 /* ---- people scene: explore ---- */
+// Labelled dropdown; items are [value, label, selected]
+function field(label,id,items){return `<label class="field"><span>${label}</span><select id="${id}">${items.map(([v,l,on])=>`<option value="${v}" ${on?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;}
 function sceneExplore(){
  const sx=state.sx,L=sx.L,opts=doerOptions(L);
  if(!opts.some(o=>sameSet(o.d,sx.D)))sx.D=opts[0].d;
@@ -1664,22 +2075,25 @@ function sceneExplore(){
  const lis=[[['anna'],'Anna (one friend)'],[['anna','ben'],'Anna + Ben (two friends)'],[['becker'],'Herr Becker (formal)']];
  const poss=x=>possForm(p.poss,x);
  document.getElementById('main').innerHTML=`<div class="card">${subTabs()}
- <div class="ctl"><span class="lbl">1. You are talking TO:</span>${lis.map(([l,t],i)=>`<button class="chipbtn ${sameSet(l,L)?'on':''}" data-l="${i}">${t}</button>`).join('')}</div>
- <div class="ctl"><span class="lbl">2. Who DOES it?</span>${opts.map((o,i)=>`<button class="chipbtn ${sameSet(o.d,sx.D)?'on':''}" data-d="${i}">${o.lab}</button>`).join('')}</div>
- <div class="ctl"><span class="lbl">3. Action:</span>${ACTS.map((x,i)=>`<button class="chipbtn ${i===sx.act?'on':''}" data-a="${i}">${x.ic} ${x.comp} ${x.v}</button>`).join('')}</div>
- <div class="ctl"><span class="lbl">4. Type:</span>${[['st','Statement'],['yn','Yes/no question'],['wq','W-question']].map(([t,l])=>`<button class="chipbtn ${sx.type===t?'on':''}" data-t="${t}">${l}</button>`).join('')}</div>
- <div class="visual">${sceneSVG({L,D:sx.D,icon:a.ic})}</div>
+ <div class="fields">
+  ${field('Talking to','sx-l',lis.map(([l,t],i)=>[i,t,sameSet(l,L)]))}
+  ${field('Who does it','sx-d',opts.map((o,i)=>[i,o.lab,sameSet(o.d,sx.D)]))}
+  ${field('Action','sx-a',ACTS.map((x,i)=>[i,`${x.comp} ${x.v}`,i===sx.act]))}
+  ${field('Sentence','sx-t',[['st','Statement'],['yn','Yes/no question'],['wq','W-question']].map(([t,l])=>[t,l,sx.type===t]))}
+ </div>
  <div class="big">${s.tk.map((t,i)=>chip(t,i===0)).join(' ')}<span class="muted">${sx.type==='st'?'.':'?'}</span></div>
  <div class="en">${s.en}</div>
- <div class="two"><div class="explain"><b>Why “${p.nom}”?</b><ol><li>${reason(sx.D,L,k)}</li><li>Verb for ${p.nom}: <b>${v.f[p.vi]}</b>. ${TYNOTE[v.ty].split('.')[0]}.</li>${sx.type==='st'?'<li>Statement: subject first, verb in position 2.</li>':sx.type==='yn'?'<li>Yes/no question: the verb jumps to position 1. No "do" in German.</li>':`<li>W-question: ${a.w} first, verb second, then the subject.</li>`}${a.note?`<li>${a.note}</li>`:''}</ol>
+ <div class="visual">${sceneSVG({L,D:sx.D,icon:a.ic})}</div>
+ <div class="two"><div class="explain"><b>Why “${p.nom}”?</b><ol><li>${reason(sx.D,L,k)}</li><li>Verb: ${verbWhy(v,k)}</li>${sx.type==='st'?'<li>Statement: subject first, verb in position 2.</li>':sx.type==='yn'?'<li>Yes/no question: the verb jumps to position 1. No "do" in German.</li>':`<li>W-question: ${a.w} first, verb second, then the subject.</li>`}${a.note?`<li>${a.note}</li>`:''}</ol>
  <b>Whose thing?</b> (owner = the glowing people)<br><span class="big2">Das ist ${poss('')} Ball ⚽ · ${poss('e')} Tasche 👜 · ${poss('')} Fahrrad 🚲</span></div>
  <div>${verbTable(v,p.vi)}</div></div>
  <div class="row" style="margin-top:10px"><button class="btn" data-sub="practice">Practise this →</button></div></div>`;
  const c=document.querySelector('main .card');
- c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{sx.L=lis[+b.dataset.l][0].slice();const o=doerOptions(sx.L);if(!o.some(x=>sameSet(x.d,sx.D)))sx.D=o[0].d;sceneExplore();});
- c.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{sx.D=opts[+b.dataset.d].d;sceneExplore();});
- c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{sx.act=+b.dataset.a;sceneExplore();});
- c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sx.type=b.dataset.t;sceneExplore();});
+ const on=(id,fn)=>{c.querySelector('#'+id).onchange=e=>{fn(e.target.value);sceneExplore();};};
+ on('sx-l',v=>{sx.L=lis[+v][0].slice();const o=doerOptions(sx.L);if(!o.some(x=>sameSet(x.d,sx.D)))sx.D=o[0].d;});
+ on('sx-d',v=>{sx.D=opts[+v].d;});
+ on('sx-a',v=>{sx.act=+v;});
+ on('sx-t',v=>{sx.type=v;});
 }
 
 /* ---- places: explore ---- */
@@ -1688,8 +2102,7 @@ function placesExplore(){
  let body='';
  if(px.tab==='map'){
   const p=PLACES.find(x=>x.id===px.place),d=DIRS[px.dir];
-  body=`<div class="ctl"><span class="lbl">Direction:</span>${Object.entries(DIRS).map(([k,v])=>`<button class="chipbtn ${px.dir===k?'on':''}" data-dir="${k}">${v.q} ${v.lab}</button>`).join('')}</div>
-  <div class="small muted">Click a place on the map.</div>
+  body=`<div class="fields">${field('Direction','px-dir',Object.entries(DIRS).map(([k,v])=>[k,`${v.q} ${v.lab}`,px.dir===k]))}${field('Place','px-pl',PLACES.map(x=>[x.id,`${x.lab} (${PLACE_EN[x.id]||''})`,x.id===px.place]))}</div>
   <div class="visual">${mapSVG(px.place,px.dir,true)}</div>
   <div class="big">Ich ${d.verb(p)} <span class="chip r-P">${p[px.dir][0]}</span>.</div>
   <div class="explain"><b>Why:</b> ${p.why[px.dir]}<br><br><b>All three for ${p.lab}:</b> ${p.ic} going to: <b>${p.to[0]}</b> · being at: <b>${p.at[0]}</b> · coming from: <b>${p.from[0]}</b></div>
@@ -1697,7 +2110,7 @@ function placesExplore(){
   <h3>Contractions (two words melt into one)</h3>${contrTable()}`;
  }else{
   const it=CAT.find(c=>c.k===px.cat);
-  body=`<div class="ctl"><span class="lbl">Where is the cat?</span>${CAT.map(c=>`<button class="chipbtn ${px.cat===c.k?'on':''}" data-cat="${c.k}">${c.k}</button>`).join('')}</div>
+  body=`<div class="fields">${field('Where is the cat?','px-cat',CAT.map(c=>[c.k,`${c.k} (${c.en})`,px.cat===c.k]))}</div>
   <div class="visual" style="max-width:620px">${catSVG(it.k)}</div>
   <div class="big">Die Katze ist <span class="chip r-P">${it.ph}</span>.</div><div class="en">The cat is ${it.en}.</div>
   <div class="explain">${it.why}<br><br>${CATNOTE}</div>`;
@@ -1707,9 +2120,9 @@ function placesExplore(){
  <div class="row" style="margin-top:10px"><button class="btn" data-sub="practice">Practise this →</button></div></div>`;
  const c=document.querySelector('main .card');
  c.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{px.tab=b.dataset.tab;placesExplore();});
- c.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{px.dir=b.dataset.dir;placesExplore();});
+ const on=(id,fn)=>{const el=c.querySelector('#'+id);if(el)el.onchange=e=>{fn(e.target.value);placesExplore();};};
+ on('px-dir',v=>{px.dir=v;});on('px-pl',v=>{px.place=v;});on('px-cat',v=>{px.cat=v;});
  c.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{px.place=b.dataset.pl;placesExplore();});
- c.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{px.cat=b.dataset.cat;placesExplore();});
 }
 function placeTable(){
  return `<table><tr><th>Kind of place</th><th>Wohin? (to)</th><th>Wo? (at / in)</th><th>Woher? (from)</th></tr>
@@ -1741,7 +2154,7 @@ function renderOrder(){
  document.getElementById('main').innerHTML=`<div class="card">${header('order')}
  <div class="row small" style="margin-bottom:8px">${state.mode==='order'?`<label>Pattern: <select id="pat"><option value="all">All patterns</option>${pats}</select></label>`:''}
  <label><input type="checkbox" id="col" ${state.colors?'checked':''}> Show word roles (turn off for hard mode)</label></div>
- <div class="prompt">${esc(it.en)}</div>${it.hint?`<div class="hint">${esc(it.hint)}</div>`:''}
+ <div class="prompt tr">${esc(it.en)}</div>${it.hint?`<div class="hint">${esc(it.hint)}</div>`:''}
  <div class="${state.colors?'':'plain'}">
  <div class="zone answer" id="built">${o.built.length?o.built.map((t,i)=>tile(t,'b',i,i===0)).join(''):'<div class="ph">Click the words in the right order…</div>'}<span class="muted" style="font-size:20px">${o.built.length===o.toks.length?esc(it.end):''}</span></div>
  <div class="zone" id="bank">${o.bank.map((t,i)=>tile(t,'k',i,false)).join('')||'<div class="ph">All words used. Press Check.</div>'}</div></div>
@@ -1774,7 +2187,7 @@ function checkOrder(giveUp){
  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct':(giveUp?'Answer':'✗ Incorrect')}</div>
  <div class="full">${esc(ok?user:correct)}</div>${ok&&others.length?`<div class="small">Also correct: ${others.map(esc).join(' · ')}</div>`:''}${!ok&&it.alts?`<div class="small">Also correct: ${it.alts.map(a=>esc(cap(a))).join(' · ')}</div>`:''}
  ${yours}
- <div class="explain"><b>Pattern: ${pat.t}</b><br>${pat.r}${it.note?`<br><br><b>Note:</b> ${it.note}`:''}<div style="margin-top:10px">${diagram(diagToks)}</div></div>${nextBtn()}</div>`;
+ ${explainBox(`<p><b>Pattern: ${pat.t}</b><br>${pat.r}</p>${it.note?`<p><b>Note:</b> ${it.note}</p>`:''}<div>${diagram(diagToks)}</div>`)}${nextBtn()}</div>`;
  bindNext();
 }
 
@@ -1799,21 +2212,20 @@ function renderCard(){
  const gc=genderClass(c.de);
  let inner;
  if(state.cardMode==='flip'){
-  inner=`<div class="fcard ${state.flipped?'flipped':''} ${!rev?gc:''}" id="fcard"><div class="front">${esc(front)}</div>${state.flipped?`<div class="back ${rev?gc:''}">${esc(back)}</div>${c.ex?`<div class="ex">${esc(c.ex)}</div>`:''}`:'<div class="tap">click or press Space to flip</div>'}</div>
+  inner=`<div class="fcard ${state.flipped?'flipped':''} ${!rev?gc:''}" id="fcard"><div class="front">${esc(front)}</div>${state.flipped?`<div class="back ${rev?gc:''}">${esc(back)}</div>${c.ex?`<div class="ex">${esc(c.ex)}</div>`:''}`:''}</div>
   <div class="row" style="justify-content:center;margin-top:12px">${state.flipped?`<button class="btn ghost" id="again">✗ Again <kbd>1</kbd></button><button class="btn" id="got">✓ Got it <kbd>2</kbd></button>`:`<button class="btn" id="flip">Flip</button>`}</div>`;
  }else{
   if(!state.cardOpts){const others=shuffle(CARDS[state.deck].filter(x=>x.id!==c.id)).slice(0,3);state.cardOpts=shuffle([c,...others]);}
   inner=`<div class="fcard ${!rev?gc:''}"><div class="front">${esc(front)}</div></div><div class="opts" style="margin-top:12px">${state.cardOpts.map((o,i)=>`<button class="opt" data-ci="${i}"><span class="k">${i+1}</span>${esc(rev?o.de:o.en)}</button>`).join('')}</div><div id="fb"></div>`;
  }
- document.getElementById('main').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div class="qt"><span class="qi">${MODS.cards.ic}</span><div><div class="tag">Remember it</div><div class="qtitle">Flashcards</div></div></div><span class="statline">${st.n} cards · new ${st.new} · learning ${st.learn} · known ${st.known}</span></div>
- <div class="deckbar"><i style="width:${100*st.known/st.n}%;background:var(--ok)"></i><i style="width:${100*st.learn/st.n}%;background:#d97706"></i></div>
- <div class="ctl">${Object.entries(DECKS).map(([k,d])=>`<button class="chipbtn ${state.deck===k?'on':''}" data-deck="${k}">${d.t}</button>`).join('')}</div>
- <div class="ctl"><button class="chipbtn ${state.cardMode==='flip'?'on':''}" data-cm="flip">Flip cards</button><button class="chipbtn ${state.cardMode==='quiz'?'on':''}" data-cm="quiz">Quiz (4 choices)</button>
- <label class="small" style="margin-left:8px"><input type="checkbox" id="rev" ${rev?'checked':''}> English first</label>
- ${state.deck==='nouns'?'<span class="small muted" style="margin-left:8px"><span class="g-m gdot">der</span> <span class="g-f gdot">die</span> <span class="g-n gdot">das</span> colours</span>':''}</div>
+ document.getElementById('main').innerHTML=`<div class="card"><div class="qhead"><div class="qtitle">Flashcards</div></div>
+ <div class="ctl"><span class="lbl">Deck</span><select class="sel" id="deck">${Object.entries(DECKS).map(([k,d])=>`<option value="${k}" ${state.deck===k?'selected':''}>${d.t} (${CARDS[k].length})</option>`).join('')}</select>
+ <span class="subtabs" style="margin:0 0 0 10px"><button class="${state.cardMode==='flip'?'on':''}" data-cm="flip">Flip</button><button class="${state.cardMode==='quiz'?'on':''}" data-cm="quiz">Quiz</button></span>
+ <label class="small"><input type="checkbox" id="rev" ${rev?'checked':''}> English first</label></div>
+ ${state.deck==='nouns'?'<p class="small muted"><span class="g-m gdot">der</span> <span class="g-f gdot">die</span> <span class="g-n gdot">das</span> the colour shows the gender.</p>':''}
  ${inner}</div>`;
  const m=document.querySelector('main .card');
- m.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>{state.deck=b.dataset.deck;state.card=null;state.cardOpts=null;cardsView();});
+ document.getElementById('deck').onchange=e=>{state.deck=e.target.value;state.card=null;state.cardOpts=null;cardsView();};
  m.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{state.cardMode=b.dataset.cm;state.cardOpts=null;cardsView();});
  document.getElementById('rev').onchange=e=>{state.cardRev=e.target.checked;state.cardOpts=null;renderCard();};
  const f=document.getElementById('fcard');if(f&&!state.flipped)f.onclick=()=>{state.flipped=true;renderCard();};
@@ -1861,7 +2273,8 @@ function learn(){
  document.getElementById('main').innerHTML=`
  <h1>The patterns behind German</h1>
  <p class="muted">Three questions decide almost every German sentence: <b>1. Who?</b> (decides the pronoun and the verb ending) · <b>2. What job does each noun have?</b> (decides der/den/dem) · <b>3. What kind of sentence?</b> (decides where the verb goes). Learn these and you can build sentences you have never seen.</p>
- <div class="toc">Jump to: <a href="#l1">1. Who is talking</a> · <a href="#l2">2. Questions</a> · <a href="#l3">3. Verb position</a> · <a href="#l4">4. der/den/dem</a> · <a href="#l5">5. Places & small words</a> · <a href="#l6">6. Feelings</a> · <a href="#l7">7. Tenses</a> · <a href="#l8">8. Verb endings</a> · <a href="#l9">9. Like, love, very</a> · <a href="#l10">10. Core tables + memory hooks</a></div>
+ <p>New to words like nominative or neuter? Start with <a href="#l11">11. Grammar words</a>, or tap any dotted word to see its meaning.</p>
+ <ol class="toc"><li><a href="#l1">Who is talking</a></li><li><a href="#l2">Questions</a></li><li><a href="#l3">Verb position</a></li><li><a href="#l4">der/den/dem</a></li><li><a href="#l5">Places & small words</a></li><li><a href="#l6">Feelings</a></li><li><a href="#l7">Tenses</a></li><li><a href="#l8">Verb endings</a></li><li><a href="#l9">Like, love, very</a></li><li><a href="#l10">Core tables + memory hooks</a></li><li><a href="#l11">Grammar words</a></li></ol>
 
  <h2 id="l1">1. Who is talking to whom? (perspective)</h2>
  <div class="card"><p>Imagine you stand with friends. The pronoun depends on <b>your</b> point of view: are you talking <b>to</b> the person, or <b>about</b> them?</p>
@@ -1940,7 +2353,7 @@ function learn(){
  <div class="card">${placeTable()}<h3>Contractions</h3>${contrTable()}
  <h3>Time</h3><table><tr><th>English</th><th>German</th><th>Example</th></tr>
  <tr><td>at (clock)</td><td>um</td><td>um 8 Uhr</td></tr><tr><td>on (day), at the weekend</td><td>am</td><td>am Montag, am Wochenende</td></tr>
- <tr><td>in (month, season)</td><td>im</td><td>im Mai, im Winter</td></tr><tr><td>in (year)</td><td>— / im Jahr</td><td>2027 / im Jahr 2027</td></tr>
+ <tr><td>in (month, season)</td><td>im</td><td>im Mai, im Winter</td></tr><tr><td>in (year)</td><td>(no word) / im Jahr</td><td>2027 / im Jahr 2027</td></tr>
  <tr><td>for (still going on)</td><td>seit + present</td><td>Ich wohne seit 2 Jahren hier.</td></tr><tr><td>ago</td><td>vor</td><td>vor 2 Jahren</td></tr>
  <tr><td>from … until</td><td>von … bis</td><td>von 9 bis 17 Uhr</td></tr><tr><td>I'm going to (future)</td><td>werden + infinitive / present + time</td><td>Ich werde lernen. / Ich lerne morgen.</td></tr></table>
  <h3>Other small words people mix up</h3><table><tr><th>English</th><th>German</th><th>Example</th></tr>
@@ -2100,11 +2513,16 @@ function learn(){
  <li>The second verb goes to the <b>end</b> as an infinitive: Ich kann gut <b>kochen</b>.</li>
  </ul>
  <p class="small"><b>Next, at A2:</b> adjective endings, Präteritum of common verbs, reflexive verbs (sich freuen), comparison (gut, besser, am besten), wenn / als.</p>
- <div class="row"><button class="btn" data-go="cards">Drill the tables as flashcards →</button></div></div>`;
+ <div class="row"><button class="btn" data-go="cards">Drill the tables as flashcards →</button></div></div>
+
+ <h2 id="l11">11. Grammar words</h2>
+ <div class="card"><p>The terms used in the explanations, in plain words. In the app, tap or hover any word with a dotted line to see this meaning.</p>
+ <table class="gloss"><tr><th>Term</th><th>Meaning</th><th>Example</th></tr>${GRAMS.map(([t,m,e])=>`<tr><td><b>${t}</b></td><td>${esc(m)}</td><td>${esc(e)}</td></tr>`).join('')}</table>
+ <div class="row"><button class="btn" data-go="cards" data-deck="gram">Practise grammar words as flashcards →</button></div></div>`;
 }
 
 /* ============ start ============ */
-if(typeof document!=='undefined'&&document.getElementById('main')){load();nav();go(location.hash.slice(1)||'home');try{if((location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
+if(typeof document!=='undefined'&&document.getElementById('main')){load();nav();hintInit();go(location.hash.slice(1)||'home');try{if((location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
 
 </script>
 </body>
