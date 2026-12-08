@@ -156,7 +156,7 @@ tr.hlrow td,tr.hlrow th{background:var(--S)}
 .zone.answer{border-color:var(--accent);border-style:solid;background:var(--accentbg)}
 .zone .ph{color:var(--muted);padding:12px}
 .r-S{background:var(--S);border-color:var(--Sb)}.r-V{background:var(--V);border-color:var(--Vb)}.r-V2{background:var(--V2);border-color:var(--V2b)}
-.r-O{background:var(--O);border-color:var(--Ob)}.r-T{background:var(--T);border-color:var(--Tb)}.r-M{background:var(--M);border-color:var(--Mb)}
+.r-O{background:var(--O);border-color:var(--Ob)}.r-T{background:var(--T);border-color:var(--Tb)}.r-M,.r-A{background:var(--M);border-color:var(--Mb)}
 .r-P{background:var(--P);border-color:var(--Pb)}.r-Q{background:var(--Q);border-color:var(--Qb)}.r-C{background:var(--C);border-color:var(--Cb)}
 .plain .tile{background:var(--solid)!important;border-color:var(--line2)!important}.plain .tile small{display:none}
 .chip{display:inline-block;border:1px solid var(--line2);border-radius:6px;padding:1px 8px;margin:2px;font-size:15px;font-weight:550}
@@ -302,6 +302,21 @@ nav svg.ic{display:none}nav .mob{display:none}
 }
 .ex2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
 .ex2 .ex-vis>*:first-child,.ex2 .ex-txt>*:first-child{margin-top:0}.ex2 .ex-vis table{margin:0}
+/* question head: task line, sentence, clues; feedback head: your answer, correct, why */
+.qtask{font-size:14.5px;color:var(--muted);margin:6px 0 4px;line-height:1.5}.qtask b{color:var(--text)}
+.clues,.verdict{display:grid;gap:8px;margin:12px 0 18px}
+.clues>div,.verdict>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline}
+.clues dt,.verdict dt,.whyhd,.steps .sl{font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.clues dd,.verdict dd{margin:0}.clues dd{font-size:15px}
+.verdict{margin:12px 0 0}.verdict dd{font-size:17px;font-weight:550}.verdict .full{font-size:inherit;margin:0;font-weight:inherit}
+.verdict small{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-top:3px}
+.verdict .no dt{color:var(--bad)}.verdict .ok dt{color:var(--ok)}
+mark.good,mark.bad{border-radius:5px;padding:0 4px}mark.good{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}mark.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.fb .whyhd+.explain{margin-top:2px}.whyhd{margin:18px 0 0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--line2) 70%,transparent)}
+.fb .explain ol.steps,.fbx ol.steps{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.fb .explain .steps li,.fbx .steps li{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline}
+.steps .sl{color:var(--accent)}
+@media(max-width:600px){.clues>div,.verdict>div,.fb .explain .steps li,.fbx .steps li{grid-template-columns:1fr;gap:2px}}
 .fb .res{margin-bottom:8px}.fb .explain{margin-top:16px}.fb .explain ol{margin:0;padding-left:20px}.fb .explain li{margin:0 0 8px}
 @media(max-width:900px){.ex2{grid-template-columns:1fr;gap:18px}}
 .w{border-bottom:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);cursor:pointer}.w.gram{border-bottom-style:dotted;border-bottom-color:var(--accent)}.w.on{background:var(--accentbg);border-radius:3px}
@@ -508,6 +523,10 @@ function fillOptions(correct,pool,n=4){
  const others=shuffle(uniq(pool).filter(x=>x!==correct));
  return [correct,...others.slice(0,n-1)];
 }
+// One layout for every explanation: a short label, then one plain sentence
+const steps=a=>`<ol class="steps">${a.filter(Boolean).map(([l,t])=>`<li><span class="sl">${l}</span><span>${t}</span></li>`).join('')}</ol>`;
+const ROLEN={nom:'the subject (nominative)',acc:'the direct object (accusative)',dat:'"to whom", or after mit/zu/bei (dative)'};
+const GAP='<u>&nbsp;___&nbsp;</u>';
 
 // 1) Verb forms / perspective of the verb
 function genVerb(){
@@ -518,24 +537,24 @@ function genVerb(){
  let opts=fillOptions(ans,pool);
  if(pool.length>4&&!opts.some(o=>!v.f.includes(o))){const t=pool.find(o=>!v.f.includes(o));if(t)opts[3]=t;}
  const full=`${cap(p.nom)} ${ans} ${v.comp}.`;
- return {key:'v|'+v.inf+'|'+(p.kk||p.k),frame:`${cap(p.nom)} ___ ${v.comp}.`,prompt:`${cap(p.nom)} <u>&nbsp;___&nbsp;</u> ${esc(v.comp)}. <span class="pill">${v.inf}</span>`,
-  en:`${cap(enSubj(p))} ${enVerb(v,p)}. &nbsp;<span class="small">· person: ${p.label}</span>`,options:opts,answer:ans,full,
-  explain:`<ol><li>Who? <b>${p.label}</b> → use the <b>${ROWNAMES[p.vi]}</b> row.</li><li>${verbWhy(v,p.k)}</li></ol>${verbTable(v,p.vi)}`,
+ return {key:'v|'+v.inf+'|'+(p.kk||p.k),frame:`${cap(p.nom)} ___ ${v.comp}.`,task:`Fill in the right form of <b>${v.inf}</b>${VEN[v.inf]?`, meaning ${VEN[v.inf]}`:''}.`,prompt:`${cap(p.nom)} ${GAP} ${esc(v.comp)}.`,
+  clues:[['Meaning',`${cap(enSubj(p))} ${enVerb(v,p)}.`]],options:opts,answer:ans,full,
+  explain:`${steps([['Who',`${p.label}: use the <b>${ROWNAMES[p.vi]}</b> row.`],['Form',verbWhy(v,p.k)]])}${verbTable(v,p.vi)}`,
   optInfo:Object.fromEntries(opts.map(o=>{const rows=ROWNAMES.filter((r,j)=>v.f[j]===o);return [o,rows.length?`${v.inf}, form for ${rows.join(' and ')}`:`not a form of ${v.inf}`];}))};
 }
 
 // 2) Articles, kein, possessives (cases)
 const CASE_TPL=[
- {cs:'nom',de:'{X} {BE} hier.',en:'{X} {BEEN} here.',cats:ALL,why:'The noun is the <b>subject</b> (ask: <i>Wer/Was ist hier?</i>) → <b>nominative</b>.'},
- {cs:'nom',de:'{X} {COME} heute.',en:'{X} {COMEEN} today.',cats:['person','animal','vehicle'],why:'The noun is the <b>subject</b>: it does the action (<i>Wer kommt?</i>) → <b>nominative</b>.'},
- {cs:'acc',de:'Ich sehe {X}.',en:'I see {X}.',cats:ALL,why:'The noun is <b>what I see</b> = the direct object (ask: <i>Wen/Was sehe ich?</i>) → <b>accusative</b>.'},
- {cs:'acc',de:'Wir suchen {X}.',en:"We're looking for {X}.",cats:ALL,why:'The noun is <b>what we look for</b> = direct object (<i>Wen/Was suchen wir?</i>) → <b>accusative</b>.'},
- {cs:'acc',de:'Er braucht {X}.',en:'He needs {X}.',cats:['thing','vehicle'],why:'<b>What he needs</b> = direct object (<i>Was braucht er?</i>) → <b>accusative</b>.'},
- {cs:'acc',de:'Sie kauft {X}.',en:'She is buying {X}.',cats:['thing','vehicle'],why:'<b>What she buys</b> = direct object (<i>Was kauft sie?</i>) → <b>accusative</b>.'},
- {cs:'acc',de:'Kennst du {X}?',en:'Do you know {X}?',cats:['person'],noKein:1,why:'<b>Whom you know</b> = direct object (<i>Wen kennst du?</i>) → <b>accusative</b>.'},
+ {cs:'nom',de:'{X} {BE} hier.',en:'{X} {BEEN} here.',cats:ALL,why:'It is the <b>subject</b> (ask <i>Wer/Was ist hier?</i>) → <b>nominative</b>.'},
+ {cs:'nom',de:'{X} {COME} heute.',en:'{X} {COMEEN} today.',cats:['person','animal','vehicle'],why:'It is the <b>subject</b>: it does the action (ask <i>Wer kommt?</i>) → <b>nominative</b>.'},
+ {cs:'acc',de:'Ich sehe {X}.',en:'I see {X}.',cats:ALL,why:'It is <b>what I see</b>, the direct object (ask <i>Wen/Was sehe ich?</i>) → <b>accusative</b>.'},
+ {cs:'acc',de:'Wir suchen {X}.',en:"We're looking for {X}.",cats:ALL,why:'It is <b>what we are looking for</b>, the direct object (ask <i>Wen/Was suchen wir?</i>) → <b>accusative</b>.'},
+ {cs:'acc',de:'Er braucht {X}.',en:'He needs {X}.',cats:['thing','vehicle'],why:'It is <b>what he needs</b>, the direct object (ask <i>Was braucht er?</i>) → <b>accusative</b>.'},
+ {cs:'acc',de:'Sie kauft {X}.',en:'She is buying {X}.',cats:['thing','vehicle'],why:'It is <b>what she buys</b>, the direct object (ask <i>Was kauft sie?</i>) → <b>accusative</b>.'},
+ {cs:'acc',de:'Kennst du {X}?',en:'Do you know {X}?',cats:['person'],noKein:1,why:'It is <b>the person you know</b>, the direct object (ask <i>Wen kennst du?</i>) → <b>accusative</b>.'},
  {cs:'acc',de:'Das Geschenk ist für {X}.',en:'The present is for {X}.',cats:['person'],noKein:1,why:'<b>für</b> always takes the <b>accusative</b> (also: ohne, gegen, durch, um).'},
  {cs:'dat',de:'Ich spreche mit {X}.',en:"I'm talking to {X}.",cats:['person'],noKein:1,why:'<b>mit</b> always takes the <b>dative</b> (also: aus, bei, nach, seit, von, zu).'},
- {cs:'dat',de:'Er hilft {X}.',en:'He helps {X}.',cats:['person'],noKein:1,why:'<b>helfen</b> always takes the <b>dative</b> (also: danken, gehören, gefallen, antworten). English "help him" hides this.'},
+ {cs:'dat',de:'Er hilft {X}.',en:'He helps {X}.',cats:['person'],noKein:1,why:'<b>helfen</b> always takes the <b>dative</b> (also: danken, gehören, gefallen, antworten). English "help him" does not show this.'},
  {cs:'dat',de:'Wir fahren mit {X}.',en:"We're taking {X}.",cats:['vehicle'],dets:['def','def','poss'],why:'<b>mit</b> always takes the <b>dative</b>: <i>mit dem Bus</i> = by bus.'},
  {cs:'dat',de:'Ich gebe {X} das Buch.',en:'I give {X} the book.',cats:['person'],noKein:1,why:'The person who <b>receives</b> something is <b>dative</b> (<i>Wem gebe ich das Buch?</i>). The thing (das Buch) is accusative.'},
  {cs:'dat',de:'Der Schlüssel gehört {X}.',en:'The key belongs to {X}.',cats:['person'],noKein:1,why:'<b>gehören</b> always takes the <b>dative</b> (<i>Wem gehört der Schlüssel?</i>).'},
@@ -557,31 +576,30 @@ function genCase(){
  const enDet=det==='def'?'the':det==='ein'?'a':det==='kein'?'no':owner.enPoss;
  const sub=(s,x)=>s.replace('{X}',x).replace('{BE}',plural?'sind':'ist').replace('{COME}',plural?'kommen':'kommt');
  const subEn=s=>s.replace('{X}',enDet+' '+nounEn).replace('{BEEN}',plural?'are':'is').replace('{COMEEN}',plural?'are coming':'is coming');
- const prompt=sub(t.de,'<u>&nbsp;___&nbsp;</u> '+nounDe);
+ const prompt=sub(t.de,GAP+' '+nounDe);
  const full=cap(sub(t.de,form+' '+nounDe));
  const options=fillOptions(form,detOptions(det,owner));
- const kindName={def:'der/die/das',ein:'ein/eine',kein:'kein/keine',poss:'possessive ('+(owner?owner.poss:'')+'…)'}[det];
- let steps=`<li><b>Noun:</b> ${plural?`plural (${n.pl}) → use the <b>plural</b> column.`:`<b>${DEF.nom[n.g]} ${n.de}</b> → ${GN[n.g]}.`}${n.note?' '+n.note:''}</li>`;
- steps+=`<li><b>Role:</b> ${t.why}</li>`;
- if(det==='poss')steps+=`<li><b>Owner:</b> ${owner.enPoss} → stem <b>${owner.poss}</b>. The owner decides the stem; the noun decides the ending (like ein/kein).</li>`;
- steps+=`<li><b>Result:</b> ${GN[g]} as the ${CASEN[t.cs]} → <b>${form}</b>.</li>`;
- if(plural&&t.cs==='dat'&&n.plDat!==n.pl)steps+=`<li>Dative plural: the noun also gets <b>-n</b>: ${n.pl} → <b>${n.plDat}</b>.</li>`;
- if(t.cs==='acc'&&g!=='m')steps+=`<li>Tip: as an object (accusative), only <b>der words</b> change (der → den, ein → einen). This is ${GN[g]}, so it looks the same as the subject form.</li>`;
- return {key:'c|'+full,frame:sub(t.de,'___ '+nounDe),prompt,en:cap(subEn(t.en))+` &nbsp;<span class="small">· ${kindName}</span>`,options,answer:form,full,
-  explain:`<ol>${steps}</ol>${articleTable(det==='poss'?'poss':det,owner,t.cs,g)}`};
+ const task={def:'Fill in der, die or das in the right form.',ein:'Fill in the right form of <b>ein</b> (a).',kein:'Fill in the right form of <b>kein</b> (no).',poss:`Fill in the right form of <b>${owner?owner.poss:''}</b>, meaning ${owner?owner.enPoss:''}.`}[det];
+ const st=[['Noun',plural?`<b>${n.pl}</b> is plural.`:`<b>${DEF.nom[n.g]} ${n.de}</b> is ${GN[n.g]}.${n.note?' '+n.note:''}`],['Role',t.why]];
+ if(det==='poss')st.push(['Owner',`${owner.enPoss} → <b>${owner.poss}</b>. The owner gives the word; the noun gives the ending.`]);
+ st.push(['Result',`${cap(GN[g])}, used as ${ROLEN[t.cs]} → <b>${form}</b>.`]);
+ if(plural&&t.cs==='dat'&&n.plDat!==n.pl)st.push(['Also',`In the dative plural the noun adds <b>-n</b>: ${n.pl} → <b>${n.plDat}</b>.`]);
+ if(t.cs==='acc'&&g!=='m')st.push(['Tip',`As the direct object, only der words change (der → den, ein → einen). This is ${GN[g]}, so the form stays the same as for the subject.`]);
+ return {key:'c|'+full,frame:sub(t.de,'___ '+nounDe),task,prompt,clues:[['Meaning',cap(subEn(t.en))]],options,answer:form,full,
+  explain:`${steps(st)}${articleTable(det==='poss'?'poss':det,owner,t.cs,g)}`};
 }
 
 // 3) Pronouns: ich/mich/mir ...
 const PRON_TPL=[
- {cs:'acc',de:'Ich sehe {P}.',en:p=>`I see ${p.enObj}.`,not:['ich'],why:'<b>sehen</b>: the person you see is the direct object (<i>Wen sehe ich?</i>) → <b>accusative</b>.'},
- {cs:'acc',de:'Anna liebt {P}.',en:p=>`Anna loves ${p.enObj}.`,not:[],why:'<b>lieben</b>: direct object (<i>Wen liebt Anna?</i>) → <b>accusative</b>.'},
- {cs:'acc',de:'Wir besuchen {P}.',en:p=>`We visit ${p.enObj}.`,not:['wir'],why:'<b>besuchen</b>: direct object (<i>Wen besuchen wir?</i>) → <b>accusative</b>.'},
+ {cs:'acc',de:'Ich sehe {P}.',en:p=>`I see ${p.enObj}.`,not:['ich'],why:'The person I see is the direct object (ask <i>Wen sehe ich?</i>) → <b>accusative</b>.'},
+ {cs:'acc',de:'Anna liebt {P}.',en:p=>`Anna loves ${p.enObj}.`,not:[],why:'The person Anna loves is the direct object (ask <i>Wen liebt Anna?</i>) → <b>accusative</b>.'},
+ {cs:'acc',de:'Wir besuchen {P}.',en:p=>`We visit ${p.enObj}.`,not:['wir'],why:'The person we visit is the direct object (ask <i>Wen besuchen wir?</i>) → <b>accusative</b>.'},
  {cs:'acc',de:'Das Geschenk ist für {P}.',en:p=>`The present is for ${p.enObj}.`,not:[],why:'<b>für</b> always takes the <b>accusative</b>.'},
  {cs:'acc',de:'Ich warte auf {P}.',en:p=>`I'm waiting for ${p.enObj}.`,not:['ich'],why:'<b>warten auf</b> is a fixed pair and takes the <b>accusative</b>.'},
- {cs:'acc',de:'Kennst du {P}?',en:p=>`Do you know ${p.enObj}?`,not:['du','ihr'],why:'<b>kennen</b>: direct object (<i>Wen kennst du?</i>) → <b>accusative</b>.'},
+ {cs:'acc',de:'Kennst du {P}?',en:p=>`Do you know ${p.enObj}?`,not:['du','ihr'],why:'The person you know is the direct object (ask <i>Wen kennst du?</i>) → <b>accusative</b>.'},
  {cs:'dat',de:'Ich helfe {P}.',en:p=>`I help ${p.enObj}.`,not:['ich'],why:'<b>helfen</b> always takes the <b>dative</b>, even though English "help him" looks like a normal object. Same for danken, gehören, gefallen, antworten.'},
  {cs:'dat',de:'Das Buch gehört {P}.',en:p=>`The book belongs to ${p.enObj}.`,not:[],why:'<b>gehören</b> always takes the <b>dative</b>.'},
- {cs:'dat',de:'Wie geht es {P}?',en:p=>`How ${beEn(p)} ${p.en} doing? (literally: "how does it go to ${p.enObj}")`,not:[],why:'<b>Wie geht es …?</b> uses the <b>dative</b>: Wie geht es dir / Ihnen / ihm?'},
+ {cs:'dat',de:'Wie geht es {P}?',en:p=>`How ${beEn(p)} ${p.en} doing? (literally: "how does it go to ${p.enObj}")`,not:['ich'],why:'<b>Wie geht es …?</b> uses the <b>dative</b>: Wie geht es dir / Ihnen / ihm?'},
  {cs:'dat',de:'Anna spricht mit {P}.',en:p=>`Anna is talking to ${p.enObj}.`,not:[],why:'<b>mit</b> always takes the <b>dative</b>.'},
  {cs:'dat',de:'Ich gebe {P} das Buch.',en:p=>`I give ${p.enObj} the book.`,not:['ich'],why:'The person who <b>receives</b> something is <b>dative</b> (<i>Wem gebe ich das Buch?</i>).'},
  {cs:'dat',de:'Der Film gefällt {P}.',en:p=>`${cap(p.en)} ${p.vi===2?'likes':'like'} the film. (literally: "the film pleases ${p.enObj}")`,not:[],why:'<b>gefallen</b> takes the <b>dative</b>: the film is the subject, the person who likes it is dative.'},
@@ -594,8 +612,8 @@ function genPron(){
  const others=shuffle(PX.filter(x=>x.k!==p.k)).map(x=>x[t.cs]);
  const fixed=uniq([ans,...uniq([p.nom,p.acc,p.dat]).filter(x=>x!==ans),...others.filter(x=>x!==ans)]).slice(0,4);
  const full=t.de.replace('{P}',ans);
- return {key:'p|'+full,frame:t.de.replace('{P}','___'),prompt:t.de.replace('{P}','<u>&nbsp;___&nbsp;</u>')+` <span class="pill">${p.label}</span>`,en:t.en(p),options:fixed,answer:ans,full,
-  explain:`<ol><li><b>Why this case:</b> ${t.why}</li><li><b>Person:</b> ${p.label} in the ${CASEN[t.cs]} → <b>${ans}</b>.</li></ol>${pronTable(p.k,t.cs)}`};
+ return {key:'p|'+full,frame:t.de.replace('{P}','___'),task:`Fill in the right form of <b>${p.label}</b>.`,prompt:t.de.replace('{P}',GAP),clues:[['Meaning',t.en(p)]],options:fixed,answer:ans,full,
+  explain:`${steps([['Case',t.why],['Form',`<b>${p.nom}</b> used as ${ROLEN[t.cs]} → <b>${ans}</b>.`]])}${pronTable(p.k,t.cs)}`};
 }
 
 // 4) Perspective switch: whole sentence ich → er → wir ...
@@ -640,13 +658,13 @@ function genPersp(){
  for(const c of shuffle(distinct)){if(chosen.length>=3)break;if(!chosen.includes(c))chosen.push(c);}
  const enV=p=>p.k==='ich'&&t.en[2]?t.en[2]:(p.vi===2?t.en[1]:t.en[0]);
  const enS=p=>`${cap(p.en)} ${enV(p)} ${p.enPoss} ${nounEn}.`;
- const role=t.cs==='acc'?`the direct object of <b>${t.v}</b> (Wen/Was?) → accusative`:`${t.why} → dative`;
- return {key:'s|'+ans,prompt:`<span class="small muted">Original (${base.label}):</span> ${esc(baseS)}<br><span class="small muted">Now say it about:</span> <b>${tgt.label}</b>`,
-  en:`Original: ${enS(base)} → New: ${enS(tgt)}`,options:[ans,...chosen.slice(0,3)],answer:ans,full:ans,
-  explain:`<ol>
-  <li><b>Verb</b> follows the new subject: ${base.nom} ${v.f[base.vi]} → <b>${tgt.nom} ${v.f[tgt.vi]}</b>. ${verbNote(v,tgt.k)}</li>
-  <li><b>Owner word</b> follows the new owner: ${base.enPoss} → ${tgt.enPoss} = <b>${tgt.poss}-</b>.${tgt.poss.toLowerCase()==='ihr'?' (ihr- = her <i>and</i> their; Ihr- with capital I = your, formal.)':''}${tgt.k==='er'||tgt.k==='es'?' (sein- = his/its.)':''}</li>
-  <li><b>Ending stays the same</b> (-${e||'∅ no ending'}): it depends on the <b>thing</b> (${plural?'plural':DEF.nom[n.g]+' '+n.de}) and its <b>role</b> (${role}). The thing did not change, so the ending does not change: ${possForm(base.poss,e)} → <b>${possForm(tgt.poss,e)}</b>.</li></ol>
+ const role=t.cs==='acc'?`the direct object of <b>${t.v}</b> (accusative)`:`after <b>${t.prep||t.v}</b>, which always takes the dative`;
+ return {key:'s|'+ans,task:`Rewrite the sentence with <b>${tgt.label}</b> as the new subject.`,prompt:esc(baseS),
+  clues:[['Meaning',enS(base)],['New meaning',enS(tgt)]],options:[ans,...chosen.slice(0,3)],answer:ans,full:ans,
+  explain:`${steps([
+   ['Verb',`It changes with the subject: ${base.nom} ${v.f[base.vi]} → <b>${tgt.nom} ${v.f[tgt.vi]}</b>. ${verbNote(v,tgt.k)}`],
+   ['Owner',`It changes with the owner: ${base.enPoss} → ${tgt.enPoss}, so <b>${tgt.poss}-</b>.${tgt.poss.toLowerCase()==='ihr'?' (ihr- means her or their; Ihr- with a capital I means your, formal.)':''}${tgt.k==='er'||tgt.k==='es'?' (sein- means his or its.)':''}`],
+   ['Ending',`It stays ${e?`<b>-${e}</b>`:'<b>empty</b> (no ending)'}. The ending depends on the noun (${plural?'plural':DEF.nom[n.g]+' '+n.de}) and its role (${role}), and neither changed: ${possForm(base.poss,e)} → <b>${possForm(tgt.poss,e)}</b>.`]])}
   <div class="two"><div>${verbTable(v,tgt.vi)}</div><div>${articleTable('poss',tgt,t.cs,g)}</div></div>`};
 }
 
@@ -697,10 +715,19 @@ const WORDS=[
  {q:'Anna und Alex ___ den Zug, richtig?',en:'Anna and Alex are taking the train, right?',o:['nehmen','nimmt','nimmst','nehmt'],a:'nehmen',why:'Two people = <b>sie</b> (they) → <b>nehmen</b>. nimmt = er/sie (one person), nimmst = du, nehmt = ihr.'},
  {q:'Brauchst du ___ Nickerchen?',en:'Do you need a nap?',o:['ein','eine','einen','einem'],a:'ein',why:'<b>das</b> Nickerchen (neuter, -chen). Accusative neuter = <b>ein</b> (no ending). Only masculine changes in the accusative.'}
 ];
+// Hand-written items: split "sentence + question" into a task line, the sentence and one clue
+function handQ(w){
+ let q=w.q,task='Fill the gap.',clues=[['Meaning',w.en]],m;
+ const hint=()=>[['Hint',w.en]];
+ if((m=q.match(/^"(.+)" → German\?$/))||(m=q.match(/^Which is correct\? "(.+)"$/))){q=m[1];task='Which German sentence says this?';clues=hint();}
+ else if((m=q.match(/^(.+?[.?!]) ((?:What|Who|Which) .+\?)$/))){q=m[1];task=m[2].replace(/^What is "(.+)" here\?$/,'What does "$1" mean here?').replace(/"([^"]+)"/g,'“$1”');clues=hint();}
+ else if(w.en==='What does it mean?'){task='What does this sentence mean?';clues=[];}
+ return {task,prompt:esc(q).replace('___',GAP),clues,explain:w.why};
+}
 function genWord(){
  const w=pick(WORDS);
  const fr=w.q.includes('___')?w.q.replace(/ ([.?!])/g,'$1'):null;
- return {key:'w|'+w.q,frame:fr,prompt:esc(w.q).replace('___','<u>&nbsp;___&nbsp;</u>'),en:w.en,options:w.o.slice(),answer:w.a,full:w.q.includes('___')?w.q.replace(/\s?___\s?/,m=>m.replace('___',w.a)).replace(' .','.'):w.a,explain:w.why};
+ return {key:'w|'+w.q,frame:fr,...handQ(w),options:w.o.slice(),answer:w.a,full:w.q.includes('___')?w.q.replace(/\s?___\s?/,m=>m.replace('___',w.a)).replace(' .','.'):w.a};
 }
 
 /* ============ like, love, intensity ============ */
@@ -719,8 +746,8 @@ const LIKE=[
  {q:'Ich schwimme ___ gern.',en:"I don't like swimming.",o:['nicht','kein','nie nicht','keine'],a:'nicht',why:'<b>nicht gern</b> = do not like doing. nicht comes directly before gern.'},
  {q:'Ich lerne ___ gern Deutsch.',en:'I like learning German very much.',o:['sehr','viel','zu','ganz viel'],a:'sehr',why:'<b>sehr gern</b> = very much. sehr comes directly before gern.'},
  {q:'Ich esse ___ Fisch.',en:"I don't like eating fish at all.",o:['gar nicht gern','nicht sehr','kein gern','gern nicht'],a:'gar nicht gern',why:'<b>gar nicht</b> (or überhaupt nicht) = not at all. It comes before gern.'},
- {q:'Which is correct? "I like coffee very much."',en:'Position of sehr with mögen.',o:['Ich mag Kaffee sehr.','Ich mag sehr Kaffee.','Ich sehr mag Kaffee.','Sehr ich mag Kaffee.'],a:'Ich mag Kaffee sehr.',why:'With <b>mögen / lieben</b>, sehr goes <b>after the object</b>: Ich mag Kaffee sehr. Ich liebe dich sehr. Before an adjective, sehr comes first: sehr gut.'},
- {q:'Which is correct? "I really like you."',en:'Position of wirklich.',o:['Ich mag dich wirklich.','Ich wirklich mag dich.','Wirklich ich mag dich.','Ich dich mag wirklich.'],a:'Ich mag dich wirklich.',why:'The verb stays in position 2. <b>wirklich</b> comes after the pronoun object.'},
+ {q:'Which is correct? "I like coffee very much."',en:'Where does sehr go with mögen?',o:['Ich mag Kaffee sehr.','Ich mag sehr Kaffee.','Ich sehr mag Kaffee.','Sehr ich mag Kaffee.'],a:'Ich mag Kaffee sehr.',why:'With <b>mögen / lieben</b>, sehr goes <b>after the object</b>: Ich mag Kaffee sehr. Ich liebe dich sehr. Before an adjective, sehr comes first: sehr gut.'},
+ {q:'Which is correct? "I really like you."',en:'Where does wirklich go?',o:['Ich mag dich wirklich.','Ich wirklich mag dich.','Wirklich ich mag dich.','Ich dich mag wirklich.'],a:'Ich mag dich wirklich.',why:'The verb stays in position 2. <b>wirklich</b> comes after the pronoun object.'},
  {q:'Das ist ___ gut.',en:'That is really good.',o:['wirklich','wirklichen','sehr viel','viel'],a:'wirklich',why:'<b>wirklich</b> = really. It goes before the adjective and takes no ending.'},
  {q:'Der Film war ___ cool.',en:'The film was really cool. (casual)',o:['echt','viel','sehr viel','zu viel'],a:'echt',why:'<b>echt</b> = really, in casual speech with friends. In formal situations use <b>wirklich</b> or <b>sehr</b>.'},
  {q:'Das war ___ gut.',en:'That was totally good. (casual)',o:['total','totale','viel','gar'],a:'total',why:'<b>total</b> = totally, casual. Before an adjective it takes no ending.'},
@@ -736,7 +763,7 @@ const LIKE=[
 function genLike(){
  const w=pick(LIKE);
  const fr=(w.q.includes('___')&&!w.nf)?w.q:null;
- return {key:'lk|'+w.q,frame:fr,prompt:esc(w.q).replace('___','<u>&nbsp;___&nbsp;</u>'),en:w.en,options:w.o.slice(),answer:w.a,full:w.q.includes('___')?w.q.replace('___',w.a):w.a,explain:w.why};
+ return {key:'lk|'+w.q,frame:fr,...handQ(w),options:w.o.slice(),answer:w.a,full:w.q.includes('___')?w.q.replace('___',w.a):w.a};
 }
 
 /* ============ word order bank ============ */
@@ -760,7 +787,7 @@ const ORDER=[
  {id:5,p:'st',en:"I don't like going. (I go not gladly)",t:[['ich','S'],['gehe','V'],['nicht','M'],['gern','M']],end:'.',note:'<b>nicht gern</b> = "not gladly" = don\'t like to.'},
  {id:6,p:'st',en:'My parents like doing sport.',t:[['meine Eltern','S'],['machen','V'],['gern','M'],['Sport','O']],end:'.',note:'<b>Sport machen</b> works like one verb. The noun part (Sport) goes to the end, so gern comes before it. Same: gern Deutsch lernen, gern Musik hören.'},
  {id:7,p:'st',en:'He drinks coffee every day.',t:[['er','S'],['trinkt','V'],['jeden Tag','T'],['Kaffee','O']],end:'.',alts:['jeden Tag trinkt er Kaffee'],note:'Time comes early in the middle (before the object here).'},
- {id:8,p:'st',en:'I speak a little German.',t:[['ich','S'],['spreche','V'],['ein bisschen','M'],['Deutsch','O']],end:'.'},
+ {id:8,p:'st',en:'I speak a little German.',t:[['ich','S'],['spreche','V'],['ein bisschen Deutsch','O']],end:'.'},
  {id:9,p:'st',en:"I'm giving you the book.",t:[['ich','S'],['gebe','V'],['dir','O'],['das Buch','O']],end:'.',note:'Short pronoun (dir) comes before the noun object (das Buch).'},
  {id:10,p:'inv',en:"Today I'm going home.",hint:'Start with: heute',t:[['heute','T'],['gehe','V'],['ich','S'],['nach Hause','P']],end:'.',alts:['ich gehe heute nach Hause']},
  {id:11,p:'inv',en:"Tomorrow we're going to Berlin.",hint:'Start with: morgen',t:[['morgen','T'],['fahren','V'],['wir','S'],['nach Berlin','P']],end:'.',alts:['wir fahren morgen nach Berlin']},
@@ -792,10 +819,10 @@ const ORDER=[
  {id:37,p:'perf',en:'What did you eat?',t:[['was','Q'],['hast','V'],['du','S'],['gegessen','V2']],end:'?'},
  {id:38,p:'perf',en:'Have you seen the film?',t:[['hast','V'],['du','S'],['den Film','O'],['gesehen','V2']],end:'?'},
  {id:39,p:'sub',en:"I'm learning German because I live in Germany.",t:[['ich','S'],['lerne','V'],['Deutsch','O'],['weil','C','sub'],['ich','S'],['in Deutschland','P'],['wohne','V']],end:'.'},
- {id:40,p:'sub',en:'I know that you are tired.',t:[['ich','S'],['weiß','V'],['dass','C','sub'],['du','S'],['müde','M'],['bist','V']],end:'.'},
+ {id:40,p:'sub',en:'I know that you are tired.',t:[['ich','S'],['weiß','V'],['dass','C','sub'],['du','S'],['müde','A'],['bist','V']],end:'.'},
  {id:41,p:'sub',en:"I'm telling you that he is coming tomorrow.",t:[['ich','S'],['sage','V'],['dir','O'],['dass','C','sub'],['er','S'],['morgen','T'],['kommt','V']],end:'.',note:'Reporting what someone does: <b>dass</b> + verb at the end.'},
  {id:42,p:'sub',en:'He says that he has no time.',t:[['er','S'],['sagt','V'],['dass','C','sub'],['er','S'],['keine Zeit','O'],['hat','V']],end:'.'},
- {id:43,p:'sub',en:'She stays at home because she is ill.',t:[['sie','S'],['bleibt','V'],['zu Hause','P'],['weil','C','sub'],['sie','S'],['krank','M'],['ist','V']],end:'.'},
+ {id:43,p:'sub',en:'She stays at home because she is ill.',t:[['sie','S'],['bleibt','V'],['zu Hause','P'],['weil','C','sub'],['sie','S'],['krank','A'],['ist','V']],end:'.'},
  {id:44,p:'sub',en:"I don't know if he is at home.",t:[['ich','S'],['weiß','V'],['nicht','M'],['ob','C','sub'],['er','S'],['zu Hause','P'],['ist','V']],end:'.',note:'<b>ob</b> = if/whether (yes/no question inside a sentence).'},
  {id:45,p:'sub',en:'Can you (formal) tell me where the station is?',t:[['können','V'],['Sie','S'],['mir','O'],['sagen','V2'],['wo','C','sub'],['der Bahnhof','S'],['ist','V']],end:'?',note:'Indirect question: <b>wo</b> now works like weil → verb at the end. Direct question would be: <i>Wo ist der Bahnhof?</i>'},
  {id:46,p:'sub',en:'I cook when I have time.',t:[['ich','S'],['koche','V'],['wenn','C','sub'],['ich','S'],['Zeit','O'],['habe','V']],end:'.'},
@@ -806,13 +833,13 @@ const ORDER=[
  {id:51,p:'imp',en:'Please speak slowly! (formal)',t:[['sprechen','V'],['Sie','S'],['bitte','M'],['langsam','M']],end:'!'},
  {id:52,p:'imp',en:'Help me, please! (to a friend)',t:[['hilf','V'],['mir','O'],['bitte','M']],end:'!',note:'du hilfst → <b>Hilf!</b> (drop -st and du).'},
  {id:53,p:'yn',en:'Do you need a nap?',t:[['brauchst','V'],['du','S'],['ein Nickerchen','O']],end:'?',note:'Statement: <i>Du brauchst ein Nickerchen.</i> → question: the verb moves in front of the subject. English adds "do"; German does not.'},
- {id:54,p:'yn',en:'Are you tired?',t:[['bist','V'],['du','S'],['müde','M']],end:'?'},
+ {id:54,p:'yn',en:'Are you tired?',t:[['bist','V'],['du','S'],['müde','A']],end:'?'},
  {id:55,p:'yn',en:'Is Anna coming tomorrow?',t:[['kommt','V'],['Anna','S'],['morgen','T']],end:'?'},
  {id:56,p:'yn',en:'Are you (two friends) hungry?',t:[['habt','V'],['ihr','S'],['Hunger','O']],end:'?',note:'ihr → hab<b>t</b>. German says "have hunger".'},
  {id:57,p:'wq',en:'What do you need?',t:[['was','Q'],['brauchst','V'],['du','S']],end:'?'},
  {id:58,p:'wq',en:'How are you? (to a friend)',t:[['wie','Q'],['geht','V'],['es','S'],['dir','O']],end:'?',note:'Literally "how goes it to you": <b>es</b> is the subject, <b>dir</b> is dative.'},
  {id:59,p:'wq',en:'How old are you?',t:[['wie alt','Q'],['bist','V'],['du','S']],end:'?'},
- {id:60,p:'inv',en:"I'm tired today.",hint:'Start with: heute',t:[['heute','T'],['bin','V'],['ich','S'],['müde','M']],end:'.',alts:['ich bin heute müde']},
+ {id:60,p:'inv',en:"I'm tired today.",hint:'Start with: heute',t:[['heute','T'],['bin','V'],['ich','S'],['müde','A']],end:'.',alts:['ich bin heute müde']},
  {id:61,p:'st',en:"I'm looking forward to the weekend.",t:[['ich','S'],['freue','V'],['mich','O'],['auf das Wochenende','O']],end:'.',note:'<b>sich freuen auf</b> = to look forward to. ich freue <b>mich</b>, du freust <b>dich</b>, er freut <b>sich</b>.'},
  {id:62,p:'wq',en:'Where are you going? (to a friend)',t:[['wohin','Q'],['gehst','V'],['du','S']],end:'?'},
  {id:63,p:'inv',en:"On Saturday we're going to the cinema.",hint:'Start with: am Samstag',t:[['am Samstag','T'],['gehen','V'],['wir','S'],['ins Kino','P']],end:'.',alts:['wir gehen am Samstag ins Kino']},
@@ -822,7 +849,7 @@ const ORDER=[
  {id:67,p:'st',en:'I prefer tea.',t:[['ich','S'],['trinke','V'],['lieber','M'],['Tee','O']],end:'.',alts:['Tee trinke ich lieber','lieber trinke ich Tee']},
  {id:68,p:'st',en:'I like the city.',t:[['die Stadt','S'],['gefällt','V'],['mir','O']],end:'.',alts:['mir gefällt die Stadt'],note:'With <b>gefallen</b>, the thing is the subject: <i>Die Stadt gefällt mir.</i> <i>mir</i> can also go first.'},
  {id:69,p:'yn',en:'Do you like pizza?',t:[['magst','V'],['du','S'],['Pizza','O']],end:'?'},
- {id:70,p:'st',en:'The film was really good.',t:[['der Film','S'],['war','V'],['wirklich gut','M']],end:'.',alts:['wirklich gut war der Film']}
+ {id:70,p:'st',en:'The film was really good.',t:[['der Film','S'],['war','V'],['wirklich gut','A']],end:'.',alts:['wirklich gut war der Film']}
 ];
 
 /* ============ word order rendering ============ */
@@ -836,8 +863,8 @@ function sentenceText(toks,end){
 }
 const chip=(tk,first)=>`<span class="chip r-${tk.r}" title="${ROLES[tk.r]}">${esc(first?cap(tk.t):tk.t)}</span>`;
 // Short grammar name shown under each word in sentence diagrams
-const ROLE_SHORT={S:'subject',V:'verb',V2:'verb, 2nd part',O:'object',T:'time',M:'adverb',P:'place',Q:'question word',C:'conjunction'};
-const ROLES={S:'Subject (who does it)',V:'Verb (conjugated)',V2:'Verb part at the end',O:'Object',T:'Time',M:'How / not / adverb',P:'Place / direction',Q:'Question word',C:'Conjunction (linking word)'};
+const ROLE_SHORT={S:'subject',V:'verb',V2:'verb, 2nd part',O:'object',T:'time',M:'adverb',A:'adjective',P:'place',Q:'question word',C:'conjunction'};
+const ROLES={S:'Subject (who does it)',V:'Verb (conjugated)',V2:'Verb part at the end',O:'Object',T:'Time',M:'Adverb (how, not, how often)',A:'Adjective (describes)',P:'Place / direction',Q:'Question word',C:'Conjunction (linking word)'};
 function diagram(toks){
  const clauses=[];let cur=[];
  toks.forEach(tk=>{if(tk.r==='C'&&cur.length){clauses.push(cur);cur=[];}cur.push(tk);});
@@ -925,12 +952,12 @@ const SMALLCAT={all:'All',to:'to',at:'at',on:'on',in:'in',from:'from',for:'for /
 function genSmall(){
  const pool=SMALL.filter(s=>!state.smallCat||state.smallCat==='all'||s.cat===state.smallCat);
  const w=pick(pool.length?pool:SMALL);
- return {key:'sw|'+w.q,frame:w.q,prompt:esc(w.q).replace('___','<u>&nbsp;___&nbsp;</u>'),en:w.en,options:w.o.slice(),answer:w.a,full:w.q.replace('___',w.a),explain:w.why};
+ return {key:'sw|'+w.q,frame:w.q,...handQ(w),options:w.o.slice(),answer:w.a,full:w.q.replace('___',w.a)};
 }
 
 /* ============ TENSES ============ */
 const TENSE=[
- {q:'Wir reisen von Paris nach Wien. Which tense is this?',en:'Look at the verb: one verb, in position 2.',o:['Present (Präsens)','Past (Perfekt)','Past (Präteritum)','Future (werden)'],a:'Present (Präsens)',why:'Only one verb (reisen) and no haben/sein + participle → <b>present</b>. It can mean "we travel", "we are travelling" or "we are going to travel"; the context decides.'},
+ {q:'Wir reisen von Paris nach Wien. Which tense is this?',en:'Count the verbs: there is only one.',o:['Present (Präsens)','Past (Perfekt)','Past (Präteritum)','Future (werden)'],a:'Present (Präsens)',why:'Only one verb (reisen) and no haben/sein + participle → <b>present</b>. It can mean "we travel", "we are travelling" or "we are going to travel"; the context decides.'},
  {q:'Ich lerne gerade Deutsch.',en:'What does it mean?',o:['I am learning German (right now).','I learn German every day.','I learned German.','I will learn German.'],a:'I am learning German (right now).',why:'<b>gerade</b> = right now → English continuous (-ing). German has no -ing form: the present tense does the job.'},
  {q:'Ich lerne jeden Tag Deutsch.',en:'What does it mean?',o:['I learn German every day.','I am learning German right now.','I learned German every day.','I will learn German tomorrow.'],a:'I learn German every day.',why:'<b>jeden Tag / oft / immer</b> = habit → English simple present.'},
  {q:'Morgen fahre ich nach Berlin.',en:'What does it mean?',o:["I'm going to Berlin tomorrow.",'I went to Berlin yesterday.','I go to Berlin every day.','I have been to Berlin.'],a:"I'm going to Berlin tomorrow.",why:'A <b>time word for the future</b> (morgen, nächste Woche) + present tense = future plan. This is how Germans normally talk about the future.'},
@@ -957,7 +984,7 @@ const TENSE=[
 function genTense(){
  const w=pick(TENSE);
  const fr=w.q.includes('___')?w.q:null;
- return {key:'t|'+w.q,frame:fr,prompt:esc(w.q).replace('___','<u>&nbsp;___&nbsp;</u>'),en:w.en,options:w.o.slice(),answer:w.a,full:fr?w.q.replace('___',w.a):w.a,explain:w.why};
+ return {key:'t|'+w.q,frame:fr,...handQ(w),options:w.o.slice(),answer:w.a,full:fr?w.q.replace('___',w.a):w.a};
 }
 
 /* ============ PEOPLE SCENE (perspective, visual) ============ */
@@ -977,7 +1004,7 @@ const ACTS=[
  {v:'sprechen',comp:'Deutsch',r:'O',w:'Was',ic:'💬',en:'speak German',en3:'speaks German',enW:'speak'},
  {v:'kommen',comp:'aus Indien',r:'P',w:'Woher',ic:'🌏',en:'come from India',en3:'comes from India',enW:'come from',wEn:'Where'},
  {v:'fahren',comp:'nach Berlin',r:'P',w:'Wohin',ic:'🚆',en:'go to Berlin',en3:'goes to Berlin',enW:'go',wEn:'Where'},
- {v:'sein',comp:'müde',r:'M',w:'Warum',keep:1,ic:'🥱',be:'tired'},
+ {v:'sein',comp:'müde',r:'A',w:'Warum',keep:1,ic:'🥱',be:'tired'},
  {v:'haben',comp:'Hunger',r:'O',w:'Warum',keep:1,ic:'🍽️',be:'hungry',note:'German says "have hunger": Ich habe Hunger.'}
 ];
 function personFor(D,L){
@@ -1001,18 +1028,18 @@ function doerOptions(L){
 }
 function reason(D,L,k){
  const m={
-  ich:'That is <b>you</b> → <b>ich</b>.',
-  wir:`<b>You + ${names(D.filter(d=>d!=='you'))}</b>: a group that includes you → <b>wir</b>.`,
-  du:`${names(D)} is the <b>one friend you are talking TO</b> → <b>du</b>.`,
-  ihr:`${names(D)} are the <b>friends you are talking TO</b> (more than one) → <b>ihr</b>.`,
-  Sie:'Herr Becker is the person you are talking <b>TO</b>, and he is <b>formal</b> (your professor) → <b>Sie</b> (capital S, verb like "they").',
-  er:`${names(D)} is <b>not in the conversation</b>: you talk ABOUT him → one male → <b>er</b>.`,
-  sie:`${names(D)} is <b>not in the conversation</b>: you talk ABOUT her → one female → <b>sie</b> (she).`,
-  siePl:`${names(D)} are <b>not in the conversation</b>: you talk ABOUT a group → <b>sie</b> (they).`
+  ich:'It is <b>you</b> yourself → <b>ich</b> (I).',
+  wir:`You and ${names(D.filter(d=>d!=='you'))}: a group that includes you → <b>wir</b> (we).`,
+  du:`${names(D)} is the one friend you are talking <b>to</b> → <b>du</b> (you).`,
+  ihr:`${names(D)} are the friends you are talking <b>to</b> → <b>ihr</b> (you, plural).`,
+  Sie:'Herr Becker is the person you are talking <b>to</b>, and he is your professor (formal) → <b>Sie</b> (you, formal). Its verb form is the same as for "they".',
+  er:`${names(D)} is not part of the conversation: you are talking <b>about</b> him → <b>er</b> (he).`,
+  sie:`${names(D)} is not part of the conversation: you are talking <b>about</b> her → <b>sie</b> (she).`,
+  siePl:`${cap(names(D))} are not part of the conversation: you are talking <b>about</b> them → <b>sie</b> (they).`
  };
  return m[k]||'';
 }
-function sceneSentence(a,p,type,forceForm){
+function sceneSentence(a,p,type,forceForm,lab){
  const v=VB(a.v),f=forceForm||v.f[p.vi];
  let toks;
  if(type==='st')toks=[[p.nom,'S'],[f,'V'],[a.comp,a.r]];
@@ -1020,7 +1047,7 @@ function sceneSentence(a,p,type,forceForm){
  else toks=a.keep?[[a.w.toLowerCase(),'Q'],[f,'V'],[p.nom,'S'],[a.comp,a.r]]:[[a.w.toLowerCase(),'Q'],[f,'V'],[p.nom,'S']];
  const tk=toks.map(x=>({t:x[0],r:x[1],k:''}));
  const de=sentenceText(tk,type==='st'?'.':'?');
- const subj=p.en, third=p.vi===2;
+ const subj=lab||p.en, third=p.vi===2;
  let en;
  if(a.be){const be=p.k==='ich'?'am':(third?'is':'are');
   en=type==='st'?`${cap(subj)} ${be} ${a.be}.`:type==='yn'?`${cap(be)} ${subj} ${a.be}?`:`Why ${be} ${subj} ${a.be}?`;}
@@ -1072,26 +1099,32 @@ function sceneOne(o,ly){
 }
 const ITEMS=[{de:'Ball',g:'m',ic:'⚽',en:'ball'},{de:'Tasche',g:'f',ic:'👜',en:'bag'},{de:'Fahrrad',g:'n',ic:'🚲',en:'bike'},{de:'Handy',g:'n',ic:'📱',en:'phone'},{de:'Bücher',g:'pl',ic:'📚',en:'books'}];
 function sceneScenario(allowMe=true){
- const L=pick(LISTEN);let opts=doerOptions(L);if(!allowMe)opts=opts.filter(o=>!(o.d.length===1&&o.d[0]==='you'));
+ const L=pick(LISTEN);let opts=doerOptions(L);if(!allowMe)opts=opts.filter(o=>!o.d.includes('you'));
  const o=pick(opts);return {L,D:o.d,k:personFor(o.d,L)};
 }
 const CONF={ich:['wir','du','er'],du:['ihr','Sie','er'],ihr:['du','Sie','wir'],Sie:['du','ihr','sie'],er:['sie','du','siePl'],sie:['er','siePl','du'],siePl:['sie','ihr','du'],wir:['ich','ihr','siePl']};
-const TYPELAB=a=>({st:'Say it (statement)',yn:'Ask a yes/no question',wq:`Ask with “${a.w}”`});
+// The subject in English with the person named, so the question says exactly who is meant
+function subjLabel(k,D){
+ const o=names(D.filter(d=>d!=='you'));
+ return {ich:'I',wir:`we (${o} and I)`,du:`you (${names(D)})`,ihr:`you (${names(D)})`,Sie:'you (Herr Becker)',er:`he (${names(D)})`,sie:`she (${names(D)})`,siePl:`they (${names(D)})`}[k];
+}
+const ORDERWHY={st:'Statement: the subject comes first, the verb second.',yn:'Yes/no question: the verb comes first, then the subject. German has no "do".'};
 function genSceneSay(){
- const {L,D,k}=sceneScenario(),p=PER(k),ai=Math.floor(Math.random()*ACTS.length),a=ACTS[ai],type=pick(['st','st','yn','wq']);
+ // Questions ask only about other people: "Lerne ich…?" is odd, and "Lernen wir…?" usually means "Shall we…?".
+ const type=pick(['st','st','yn','wq']),{L,D,k}=sceneScenario(type==='st'),p=PER(k),ai=Math.floor(Math.random()*ACTS.length),a=ACTS[ai];
  const s=sceneSentence(a,p,type);
  let c=CONF[k].map(x=>sceneSentence(a,PER(x),type).de);
  const v=VB(a.v);c.push(sceneSentence(a,p,type,pick(uniq(v.f).filter(f=>f!==v.f[p.vi]))).de);
  c=uniq(c).filter(x=>x!==s.de);
  for(const x of ['ich','du','er','wir','ihr','siePl'])if(c.length<3){const y=sceneSentence(a,PER(x),type).de;if(y!==s.de&&!c.includes(y))c.push(y);}
  return {kind:'mc',key:`ss|${L}|${D}|${ai}|${type}`,visual:sceneSVG({L,D,icon:a.ic}),
-  prompt:`You talk to <b>${names(L)}</b>. The <span style="background:#ffcf3f;color:#222;padding:0 4px;border-radius:4px">glowing</span> person(s) do it: ${a.ic} <i>${a.comp} ${a.v}</i>`,
-  instr:1,en:`<b>${TYPELAB(a)[type]}.</b> Which sentence is right from YOUR point of view?`,options:[s.de,...shuffle(c).slice(0,3)],answer:s.de,full:s.de,
-  explain:`<ol><li>${reason(D,L,k)}</li><li>Verb: ${verbWhy(v,k)}</li>${type!=='st'?`<li>Question → the verb moves ${type==='yn'?'to <b>position 1</b>':'right after the question word'} (no "do" in German).</li>`:''}</ol><div class="small">English: ${s.en}</div><div style="margin-top:8px">${diagram(s.tk)}</div>`};
+  task:`You are talking to <b>${names(L)}</b>. How do you say this in German?`,prompt:`“${sceneSentence(a,p,type,null,subjLabel(k,D)).en}”`,clues:[],
+  options:[s.de,...shuffle(c).slice(0,3)],answer:s.de,full:s.de,
+  explain:`${steps([['Who',reason(D,L,k)],['Verb',verbWhy(v,k)],['Order',ORDERWHY[type]||`Question word first (${a.w}), then the verb, then the subject.`]])}<div>${diagram(s.tk)}</div>`};
 }
 function genSceneWho(){
  const {L,D,k}=sceneScenario(),p=PER(k),ai=Math.floor(Math.random()*ACTS.length),a=ACTS[ai];
- const type=(k==='Sie'||k==='siePl')?'yn':pick(['st','yn']);
+ const type=(k==='Sie'||k==='siePl')?'yn':(k==='ich'||k==='wir')?'st':pick(['st','yn']);
  const s=sceneSentence(a,p,type);
  return {kind:'who',key:`sw|${L}|${D}|${ai}|${type}`,L,D,k,ai,type,de:s.de,en:s.en};
 }
@@ -1103,9 +1136,15 @@ function genSceneWhose(){
  const opts=uniq([ans,...pref,...shuffle(pool)]).slice(0,4);
  const frame=it.g==='pl'?`Das sind ___ ${it.de}.`:`Das ist ___ ${it.de}.`;
  return {kind:'mc',key:`sh|${L}|${D}|${it.de}`,visual:sceneSVG({L,D,item:it.ic,itemOwners:D}),
-  prompt:`You talk to <b>${names(L)}</b> and point at the ${it.ic}. Whose is it?<br>${frame.replace('___','<u>&nbsp;___&nbsp;</u>')}`,
-  instr:1,en:`The ${it.en} belongs to the <span style="background:#ffcf3f;color:#222;padding:0 4px;border-radius:4px">glowing</span> person(s).`,options:opts,answer:ans,full:frame.replace('___',ans),
-  explain:`<ol><li><b>Owner</b>: ${reason(D,L,k)}</li><li>Owner ${p.nom} → owner word <b>${p.poss}-</b> (${p.enPoss}).</li><li><b>${it.g==='pl'?'die':DEF.nom[it.g]} ${it.de}</b> is ${GN[it.g]}. In "Das ${it.g==='pl'?'sind':'ist'} …" it is the subject (nominative), so the ending is ${e?`<b>-${e}</b>`:'<b>nothing</b>'} → <b>${ans}</b>.</li></ol>${articleTable('poss',p,'nom',it.g)}`};
+  task:`You are talking to <b>${names(L)}</b>. Fill in the owner word (my, your, his…).`,prompt:frame.replace('___',GAP),
+  clues:[['Owner',ownerDesc(k,D)],['Thing',`${it.ic} ${it.g==='pl'?'die':DEF.nom[it.g]} ${it.de} (${it.en})`]],options:opts,answer:ans,full:frame.replace('___',ans),
+  explain:`${steps([['Owner',reason(D,L,k)],['Word',`${p.nom} → <b>${p.poss}-</b> (${p.enPoss}).`],['Ending',`${it.g==='pl'?`<b>${it.de}</b> is plural`:`<b>${DEF.nom[it.g]} ${it.de}</b> is ${GN[it.g]}`}. In "Das ${it.g==='pl'?'sind':'ist'} …" it is the subject (nominative), so it takes ${e?`the ending <b>-${e}</b>`:'<b>no ending</b>'} → <b>${ans}</b>.`]])}${articleTable('poss',p,'nom',it.g)}`};
+}
+function ownerDesc(k,D){
+ if(k==='ich')return 'you';
+ if(k==='wir')return `you and ${names(D.filter(d=>d!=='you'))}`;
+ if(['du','ihr','Sie'].includes(k))return `${names(D)}, the ${D.length>1?'people':'person'} you are talking to`;
+ return cap(names(D));
 }
 
 /* ============ PLACES: map (to / at / from) and cat & table ============ */
@@ -1134,9 +1173,10 @@ const PLACES=[
   why:{to:'Into it: <b>in die</b> Mensa (accusative; die stays die). <i>zur Mensa</i> is also fine.',at:'Inside: <b>in der</b> Mensa (dative: die → der).',from:'Out of it: <b>aus der</b> Mensa.'}}
 ];
 const DIRS={to:{q:'Wohin?',lab:'going TO',verb:p=>p.go},at:{q:'Wo?',lab:'being AT',verb:()=>'bin'},from:{q:'Woher?',lab:'coming FROM',verb:()=>'komme'}};
-const DIRRULE={to:'<b>Wohin?</b> city/country → nach · person / point / most places → zu (zum, zur) · into a building/room → in + accusative (ins, in den, in die) · home → nach Hause',
- at:'<b>Wo?</b> city/country → in · person → bei (beim) · inside → in + dative (im, in der) · at a point/edge → an (am, an der) · home → zu Hause',
- from:'<b>Woher?</b> city/country / out of a building → aus · person / point → von (vom, von der) · home → von zu Hause'};
+const DIRRULE={to:'City or country: <b>nach</b>. Person or point: <b>zu</b> (zum, zur). Into a building: <b>in</b> (ins, in den, in die). Home: <b>nach Hause</b>.',
+ at:'City or country: <b>in</b>. Person: <b>bei</b> (beim). Inside a building: <b>in</b> (im, in der). At a point or edge: <b>an</b> (am, an der). Home: <b>zu Hause</b>.',
+ from:'City, country, or out of a building: <b>aus</b>. Person or point: <b>von</b> (vom, von der). Home: <b>von zu Hause</b>.'};
+const DIRTASK={to:'Wohin? (where to)',at:'Wo? (where)',from:'Woher? (where from)'};
 const PLACE_EN={bahnhof:'station',uni:'university',kino:'cinema',supermarkt:'supermarket',park:'park',berlin:'Berlin (city)',indien:'India (country)',anna:'a person',arzt:'doctor',hause:'home',mensa:'university canteen'};
 function mapSVG(sel,dir,click){
  const cx=430,cy=285;
@@ -1160,8 +1200,8 @@ function mapSVG(sel,dir,click){
 function genMap(){
  const p=pick(PLACES),dir=pick(['to','to','at','from']),d=DIRS[dir];
  return {kind:'mc',key:`mp|${p.id}|${dir}`,visual:mapSVG(p.id,dir,false),
-  prompt:`${d.q} <span class="small muted">(${d.lab})</span><br>Ich ${d.verb(p)} <u>&nbsp;___&nbsp;</u>.`,en:`${p.ic} ${p.lab}`,options:p[dir].slice(),answer:p[dir][0],full:`Ich ${d.verb(p)} ${p[dir][0]}.`,
-  explain:`<ol><li>${p.why[dir]}</li><li class="small">${DIRRULE[dir]}</li></ol>`};
+  task:`${DIRTASK[dir]} Fill in the place.`,prompt:`Ich ${d.verb(p)} ${GAP}.`,clues:[['Place',`${p.ic} ${p.lab}${PLACE_EN[p.id]?` (${PLACE_EN[p.id]})`:''}`]],options:p[dir].slice(),answer:p[dir][0],full:`Ich ${d.verb(p)} ${p[dir][0]}.`,
+  explain:steps([['This place',p.why[dir]],['Rule',DIRRULE[dir]]])};
 }
 const CAT=[
  {k:'auf',ph:'auf dem Tisch',en:'on the table',x:310,y:166,fs:44,layer:'top',why:'<b>auf</b> = on (on top of a surface, touching it).'},
@@ -1188,18 +1228,18 @@ function catSVG(k){
  if(it&&it.layer==='top')s+=cat;
  return s+'</svg>';
 }
-const CATNOTE='<b>Wo?</b> (where it is, no movement) → <b>dative</b>: der Tisch → <b>dem</b> Tisch, die Kiste → <b>der</b> Kiste. If the cat <i>jumps</i> there (<b>Wohin?</b>, movement) → accusative: Die Katze springt <b>auf den</b> Tisch.';
+const CATNOTE='The cat is staying in one place (<b>Wo?</b>), so it takes the <b>dative</b>: der Tisch → <b>dem</b> Tisch, die Kiste → <b>der</b> Kiste. If it jumps there (<b>Wohin?</b>, movement), it takes the accusative: Die Katze springt <b>auf den</b> Tisch.';
 function genCat(){
  const it=pick(CAT),others=shuffle(CAT.filter(c=>c.k!==it.k)).slice(0,3).map(c=>c.ph);
- return {kind:'mc',key:'ct|'+it.k,visual:catSVG(it.k),prompt:'Wo ist die Katze? <br>Die Katze ist <u>&nbsp;___&nbsp;</u>.',instr:1,en:'Look at the picture.',options:[it.ph,...others],answer:it.ph,full:`Die Katze ist ${it.ph}.`,
-  explain:`<ol><li>${it.why} (${it.en})</li><li>${CATNOTE}</li></ol>`};
+ return {kind:'mc',key:'ct|'+it.k,visual:catSVG(it.k),task:'Wo ist die Katze? (Where is the cat?) Look at the picture.',prompt:`Die Katze ist ${GAP}.`,clues:[],options:[it.ph,...others],answer:it.ph,full:`Die Katze ist ${it.ph}.`,
+  explain:steps([['Word',`${it.why} (${it.en})`],['Case',CATNOTE]])};
 }
 function genCatArt(){
  const it=pick(CAT.filter(c=>c.k!=='zwischen')),parts=it.ph.split(' ');
  const fem=parts[2]==='Kiste';
- return {kind:'mc',key:'ca|'+it.k,visual:catSVG(it.k),frame:`Die Katze ist ${parts[0]} ___ ${parts[2]}.`,prompt:`Die Katze ist ${parts[0]} <u>&nbsp;___&nbsp;</u> ${parts[2]}.`,en:`The cat is ${it.en}.`,
+ return {kind:'mc',key:'ca|'+it.k,visual:catSVG(it.k),frame:`Die Katze ist ${parts[0]} ___ ${parts[2]}.`,task:'Fill in the article.',prompt:`Die Katze ist ${parts[0]} ${GAP} ${parts[2]}.`,clues:[['Meaning',`The cat is ${it.en}.`]],
   options:fem?['der','die','den','dem']:['dem','den','der','das'],answer:parts[1],full:`Die Katze ist ${it.ph}.`,
-  explain:`<ol><li>${it.why}</li><li>${CATNOTE}</li></ol>${articleTable('def',null,'dat',fem?'f':'m')}`};
+  explain:`${steps([['Word',it.why],['Case',CATNOTE]])}${articleTable('def',null,'dat',fem?'f':'m')}`};
 }
 
 /* ============ FIX THE MISTAKE (click the wrong word, then replace it) ============ */
@@ -1529,12 +1569,6 @@ function gloss(o){
  const parts=w.split(' ');if(parts.length<=3&&PREPS.has(parts[0].toLowerCase()))return GLOSS[parts[0].toLowerCase()]||'';
  return '';
 }
-function meaningLines(q,chosen){
- const info=q.optInfo||{};const m=x=>info[x]||gloss(x);
- const a=m(chosen),b=m(q.answer);
- if(!a&&!b)return '';
- return `<div class="small" style="margin:-4px 0 8px">${a?`<div>Your choice <b>${esc(chosen)}</b>: ${esc(a)}</div>`:''}${b?`<div>Answer <b>${esc(q.answer)}</b>: ${esc(b)}</div>`:''}</div>`;
-}
 
 /* ============ word hints: hover (mouse) or tap (touch) shows a short translation ============ */
 // Words not covered by the decks or drills: one "german|english" pair per line
@@ -1776,7 +1810,7 @@ function hintFor(w,lang,atStart){
  return HDE.get(w.toLowerCase())||gloss(w)||'';
 }
 // Boxes that get word hints. auto: German and English words; deonly: only German words (instructions stay plain)
-const HINT_BOX=[['.big','de'],['.fb .full','de'],['.prompt.tr','auto'],['.prompt','deonly'],['.en.instr','deonly'],['.en','auto']];
+const HINT_BOX=[['.big','de'],['.fb .full','de'],['.prompt.tr','auto'],['.prompt','deonly'],['.clues','deonly'],['.en','auto']];
 const WORD_RE=/([A-Za-zÄÖÜäöüß]+)/;
 // Letters only, lower case: used to hide hints that would reveal the answer
 const hintKey=x=>String(x||'').toLowerCase().replace(/[^a-zäöüß]/g,'');
@@ -1981,7 +2015,7 @@ function showMC(q,mod){
  const smallSel=(state.mode==='small'&&mod==='small')?`<div class="ctl"><span class="lbl">Topic</span><select class="sel" id="scat">${Object.entries(SMALLCAT).map(([k,v])=>`<option value="${k}" ${state.smallCat===k?'selected':''}>${v}</option>`).join('')}</select></div>`:'';
  document.getElementById('main').innerHTML=`<div class="card">${header(mod)}${smallSel}
  ${q.visual?`<div class="visual">${q.visual}</div>`:''}
- <div class="prompt" data-ans="${esc(hintKey(q.answer))}">${q.prompt}</div><div class="en instr">${q.en||''}</div>
+ ${qHead(q.task,q.prompt,q.clues||(q.en?[['Note',q.en]]:[]),q.answer)}
  <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span>${esc(o)}</button>`).join('')}</div>
  <div id="fb"></div></div>`;
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMC(+b.dataset.i));
@@ -1995,13 +2029,30 @@ function explainBox(html){
  const v=document.createElement('div');v.className='ex-vis';vis.forEach(el=>v.append(el));
  return `<div class="explain ex2"><div class="ex-txt">${t.innerHTML}</div>${v.outerHTML}</div>`;
 }
+// Question head: task line, the sentence, then short labelled clues
+function qHead(task,prompt,clues,answer,cls=''){
+ const a=esc(hintKey(answer||''));
+ return `${task?`<div class="qtask" data-ans="${a}">${task}</div>`:''}<div class="prompt${cls}" data-ans="${a}">${prompt}</div>${clues&&clues.length?`<dl class="clues" data-ans="${a}">${clues.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}`;
+}
+// The sentence with one word marked (green = right, red = wrong)
+function fillMark(q,x,cls){
+ if(!q.frame)return `<mark class="${cls}">${esc(x)}</mark>`;
+ const [a,b]=q.frame.replace(/ ([.?!])/g,'$1').split('___');
+ return `${esc(a)}<mark class="${cls}">${esc(a.trim()?x:cap(x))}</mark>${esc(b)}`;
+}
+// Feedback head: your answer (if wrong), the correct answer, each with a short meaning when known
+function verdict(rows){
+ return `<dl class="verdict">${rows.filter(Boolean).map(([l,v,note,c])=>`<div class="${c||''}"><dt>${l}</dt><dd>${v}${note?`<small>${note}</small>`:''}</dd></div>`).join('')}</dl>`;
+}
+const whyBox=html=>`<div class="whyhd">Why</div>${explainBox(html)}`;
 function answerMC(i){
  if(state.answered)return;state.answered=true;
  const q=state.q,ok=state.opts[i]===q.answer;
  document.querySelectorAll('.opt').forEach((b,j)=>{if(state.opts[j]===q.answer)b.classList.add('good');else if(j===i)b.classList.add('wrong');b.disabled=true;});
  record(state.qmod,ok,q);
- document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct':'✗ Incorrect. You chose “'+esc(state.opts[i])+'”, the answer is “'+esc(q.answer)+'”'}</div>
- <div class="full">${esc(q.full)}</div>${ok?'':meaningLines(q,state.opts[i])}${explainBox(q.explain)}${nextBtn()}</div>`;
+ const info=q.optInfo||{},m=x=>esc(info[x]||gloss(x)),c=state.opts[i];
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct':'✗ Incorrect'}</div>
+ ${verdict([!ok&&['Your answer',fillMark(q,c,'bad'),m(c),'no'],['Correct',`<span class="full">${fillMark(q,q.answer,'good')}</span>`,m(q.answer),'ok']])}${whyBox(q.explain)}${nextBtn()}</div>`;
  bindNext();
 }
 
@@ -2011,16 +2062,17 @@ function showFix(q){
  const qq=q.q;
  document.getElementById('main').innerHTML=`<div class="card">${header(state.qmod)}
  ${qq.visual?`<div class="visual">${qq.visual}</div>`:''}
- <div class="prompt">One word is wrong. Click it.</div><div class="en instr">${qq.en||''}</div>
+ <div class="qtask">One word is wrong. Tap it, then choose the right word.</div>
  <div class="fixline">${q.toks.map((t,i)=>`<span class="fixw" data-i="${i}">${esc(t.t)}</span>`).join(' ')}</div>
+ ${qq.clues&&qq.clues.length?`<dl class="clues" data-ans="${esc(hintKey(qq.answer))}">${qq.clues.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
  <div id="fixmsg" class="small muted"></div><div id="fixopts"></div><div id="fb"></div></div>`;
  document.querySelectorAll('.fixw').forEach(el=>el.onclick=()=>{
   if(state.fixFound||state.answered)return;
   const t=q.toks[+el.dataset.i];
-  if(!t.bad){state.fixMiss++;el.classList.add('fine');document.getElementById('fixmsg').innerHTML='That word is fine. Look again: check the verb ending, the article, the pronoun or the small word.';return;}
+  if(!t.bad){state.fixMiss++;el.classList.add('fine');document.getElementById('fixmsg').innerHTML='That word is correct. Check the verb endings, articles, pronouns and small words.';return;}
   state.fixFound=true;el.classList.add('badw');
   const opts=shuffle(qq.options.filter(o=>o!==q.wrong));
-  document.getElementById('fixmsg').innerHTML=`${state.fixMiss?'Found it.':'✓ Found it on the first try.'} Now replace “<b>${esc(q.wrong)}</b>” with:`;
+  document.getElementById('fixmsg').innerHTML=`${state.fixMiss?'Found it.':'✓ Found it on the first try.'} Replace “<b>${esc(q.wrong)}</b>” with:`;
   document.getElementById('fixopts').innerHTML=`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span>${esc(o)}</button>`).join('')}</div>`;
   state.opts=opts;
   document.querySelectorAll('#fixopts .opt').forEach(b=>b.onclick=()=>answerFix(+b.dataset.i));
@@ -2032,8 +2084,9 @@ function answerFix(i){
  document.querySelectorAll('#fixopts .opt').forEach((b,j)=>{if(state.opts[j]===qq.answer)b.classList.add('good');else if(j===i)b.classList.add('wrong');b.disabled=true;});
  record('fix',ok,q);
  const right=state.opts[i]===qq.answer;
- document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct: found and fixed':right?'✓ Fixed, but it took more than one click to find (saved for review)':'✗ The right replacement is “'+esc(qq.answer)+'”'}</div>
- <div class="full"><s class="muted">${esc(q.wrong)}</s> → <b>${esc(qq.answer)}</b>: ${esc(qq.full)}</div>${explainBox(qq.explain)}${nextBtn()}</div>`;
+ const m=x=>esc(gloss(x));
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct':right?'✓ Fixed, but it took more than one try to find (saved for review)':'✗ Incorrect'}</div>
+ ${verdict([['Wrong word',fillMark(qq,q.wrong,'bad'),m(q.wrong),'no'],!right&&['Your fix',fillMark(qq,state.opts[i],'bad'),m(state.opts[i]),'no'],['Correct',`<span class="full">${fillMark(qq,qq.answer,'good')}</span>`,m(qq.answer),'ok']])}${whyBox(qq.explain)}${nextBtn()}</div>`;
  bindNext();
 }
 
@@ -2046,8 +2099,7 @@ function renderWho(){
  const q=state.q;
  document.getElementById('main').innerHTML=`<div class="card">${header('scene')}
  <div class="visual">${sceneSVG({L:q.L,D:state.answered?q.D:[],sel:state.whoSel,click:!state.answered,icon:state.answered?ACTS[q.ai].ic:null})}</div>
- <div class="prompt">You say: “${esc(q.de)}”</div>
- <div class="en">You are talking to <b>${names(q.L)}</b>. <b>Click the person(s)</b> this sentence is about (who does it). Click again to unselect.</div>
+ ${qHead(`You are talking to <b>${names(q.L)}</b> and say this sentence. Who is it about? Tap the person or people, then press Check.`,`“${esc(q.de)}”`,[],'')}
  <div class="row"><button class="btn" id="whochk" ${state.whoSel.length&&!state.answered?'':'disabled'}>Check</button></div><div id="fb"></div></div>`;
  document.querySelectorAll('.fig.clk').forEach(g=>g.onclick=()=>{
   if(state.answered)return;const id=g.dataset.id;
@@ -2059,9 +2111,10 @@ function checkWho(){
  const q=state.q,sel=state.whoSel.slice(),got=personFor(sel,q.L),ok=got===q.k;
  state.answered=true;record('scene',ok,q);renderWho();
  const p=PER(q.k),v=VB(ACTS[q.ai].v);
- const alt=ok&&!sameSet(sel,q.D)?`<div class="small">Your choice also fits. Another correct answer: ${names(q.D)}.</div>`:'';
- document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct':'✗ Incorrect'}${!ok&&got?` · your choice would be “${PER(got).nom}”`:''}</div>${alt}
- <div class="explain"><ol><li><b>${p.nom}</b> + ${v.f[p.vi]} → ${p.label}.</li><li>${reason(q.D,q.L,q.k)}</li>${q.k==='Sie'||q.k==='siePl'?'<li>In a question you can see the capital: <b>Sie</b> = formal you, <b>sie</b> = they.</li>':''}</ol><div class="small">English: ${q.en}</div></div>${nextBtn()}</div>`;
+ const alt=ok&&!sameSet(sel,q.D)?`Your choice also fits. Another correct answer: ${names(q.D)}.`:'';
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct':'✗ Incorrect'}</div>
+ ${verdict([!ok&&['Your answer',sel.length?cap(names(sel)):'nobody',got?`That would be <b>${PER(got).nom}</b>.`:'','no'],['Correct',cap(names(ok?sel:q.D)),alt,'ok'],['Meaning',esc(q.en)]])}
+ ${whyBox(steps([['Word',`<b>${p.nom}</b> with the verb <b>${v.f[p.vi]}</b> → ${p.label}.`],['Who',reason(q.D,q.L,q.k)],(q.k==='Sie'||q.k==='siePl')&&['Note','Inside a sentence the capital shows the difference: <b>Sie</b> means you (formal), <b>sie</b> means they.']]))}${nextBtn()}</div>`;
  bindNext();
 }
 
@@ -2082,10 +2135,10 @@ function sceneExplore(){
   ${field('Sentence','sx-t',[['st','Statement'],['yn','Yes/no question'],['wq','W-question']].map(([t,l])=>[t,l,sx.type===t]))}
  </div>
  <div class="big">${s.tk.map((t,i)=>chip(t,i===0)).join(' ')}<span class="muted">${sx.type==='st'?'.':'?'}</span></div>
- <div class="en">${s.en}</div>
+ <div class="en">“${sceneSentence(a,p,sx.type,null,subjLabel(k,sx.D)).en}”</div>
  <div class="visual">${sceneSVG({L,D:sx.D,icon:a.ic})}</div>
- <div class="two"><div class="explain"><b>Why “${p.nom}”?</b><ol><li>${reason(sx.D,L,k)}</li><li>Verb: ${verbWhy(v,k)}</li>${sx.type==='st'?'<li>Statement: subject first, verb in position 2.</li>':sx.type==='yn'?'<li>Yes/no question: the verb jumps to position 1. No "do" in German.</li>':`<li>W-question: ${a.w} first, verb second, then the subject.</li>`}${a.note?`<li>${a.note}</li>`:''}</ol>
- <b>Whose thing?</b> (owner = the glowing people)<br><span class="big2">Das ist ${poss('')} Ball ⚽ · ${poss('e')} Tasche 👜 · ${poss('')} Fahrrad 🚲</span></div>
+ <div class="two"><div class="explain fbx"><div class="whyhd" style="border:0;padding:0;margin:0">Why “${p.nom}”</div>${steps([['Who',reason(sx.D,L,k)],['Verb',verbWhy(v,k)],['Order',ORDERWHY[sx.type]||`Question word first (${a.w}), then the verb, then the subject.`],k==='ich'&&sx.type!=='st'&&['Note','Correct German, but rarely said: people seldom ask others what they themselves do.'],k==='wir'&&sx.type==='yn'&&['Note','In a question, wir often means "shall we": <i>Lernen wir Deutsch?</i> = Shall we learn German?'],a.note&&['Note',a.note]])}
+ <div class="whyhd" style="margin-top:16px">Owner word for ${p.nom} (${p.enPoss})</div><span class="big2">Das ist ${poss('')} Ball ⚽ · ${poss('e')} Tasche 👜 · ${poss('')} Fahrrad 🚲</span></div>
  <div>${verbTable(v,p.vi)}</div></div>
  <div class="row" style="margin-top:10px"><button class="btn" data-sub="practice">Practise this →</button></div></div>`;
  const c=document.querySelector('main .card');
@@ -2154,7 +2207,7 @@ function renderOrder(){
  document.getElementById('main').innerHTML=`<div class="card">${header('order')}
  <div class="row small" style="margin-bottom:8px">${state.mode==='order'?`<label>Pattern: <select id="pat"><option value="all">All patterns</option>${pats}</select></label>`:''}
  <label><input type="checkbox" id="col" ${state.colors?'checked':''}> Show word roles (turn off for hard mode)</label></div>
- <div class="prompt tr">${esc(it.en)}</div>${it.hint?`<div class="hint">${esc(it.hint)}</div>`:''}
+ ${qHead('Put the words in the right order to say this in German.',esc(it.en),[],'',' tr')}${it.hint?`<div class="hint">${esc(it.hint)}</div>`:''}
  <div class="${state.colors?'':'plain'}">
  <div class="zone answer" id="built">${o.built.length?o.built.map((t,i)=>tile(t,'b',i,i===0)).join(''):'<div class="ph">Click the words in the right order…</div>'}<span class="muted" style="font-size:20px">${o.built.length===o.toks.length?esc(it.end):''}</span></div>
  <div class="zone" id="bank">${o.bank.map((t,i)=>tile(t,'k',i,false)).join('')||'<div class="ph">All words used. Press Check.</div>'}</div></div>
@@ -2181,13 +2234,11 @@ function checkOrder(giveUp){
  state.answered=true;
  record('order',ok,o.q);
  const pat=PAT[it.p],diagToks=ok?o.built:o.toks;
- let yours='';
- if(!ok&&o.built.length)yours=`<div class="small muted">Your order (red = wrong place):</div><div>${o.built.map((t,i)=>`<span class="chip r-${t.r}" style="${o.toks[i]&&o.toks[i].t===t.t?'':'outline:2px solid var(--bad)'}">${esc(i===0?cap(t.t):t.t)}</span>`).join('')}</div>`;
- const others=[correct,...(it.alts||[]).map(a=>cap(a))].filter(s=>norm(s)!==norm(user));
+ const yours=!ok&&o.built.length?o.built.map((t,i)=>`<span class="chip r-${t.r}" style="${o.toks[i]&&o.toks[i].t===t.t?'':'outline:2px solid var(--bad)'}">${esc(i===0?cap(t.t):t.t)}</span>`).join(''):'';
+ const others=(ok?[correct,...(it.alts||[]).map(a=>cap(a))].filter(s=>norm(s)!==norm(user)):(it.alts||[]).map(a=>cap(a)));
  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="res">${ok?'✓ Correct':(giveUp?'Answer':'✗ Incorrect')}</div>
- <div class="full">${esc(ok?user:correct)}</div>${ok&&others.length?`<div class="small">Also correct: ${others.map(esc).join(' · ')}</div>`:''}${!ok&&it.alts?`<div class="small">Also correct: ${it.alts.map(a=>esc(cap(a))).join(' · ')}</div>`:''}
- ${yours}
- ${explainBox(`<p><b>Pattern: ${pat.t}</b><br>${pat.r}</p>${it.note?`<p><b>Note:</b> ${it.note}</p>`:''}<div>${diagram(diagToks)}</div>`)}${nextBtn()}</div>`;
+ ${verdict([yours&&['Your answer',yours,'Red outline: word in the wrong place.','no'],['Correct',`<span class="full">${esc(ok?user:correct)}</span>`,others.length?`Also correct: ${others.map(esc).join(' · ')}`:'','ok']])}
+ ${whyBox(`${steps([['Pattern',`<b>${pat.t}.</b> ${pat.r}`],it.note&&['Note',it.note]])}<div>${diagram(diagToks)}</div>`)}${nextBtn()}</div>`;
  bindNext();
 }
 
